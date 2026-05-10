@@ -1,0 +1,106 @@
+# ============================================================
+# netlify.toml — Konfigurasi Keamanan Bluder Kresna
+# Disesuaikan dengan resource eksternal yang dipakai website:
+#   - Tailwind CDN (cdn.tailwindcss.com)
+#   - Lucide Icons (unpkg.com)
+#   - Bootstrap JS + CSS (cdn.jsdelivr.net)
+#   - Google Fonts (fonts.googleapis.com / fonts.gstatic.com)
+#   - Google Maps iframe (maps.google.com / www.google.com)
+#   - Gambar produk dari CDN pihak ketiga (z-cdn-media.chatglm.cn)
+#   - WhatsApp link (wa.me)
+# ============================================================
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+
+    # ── 1. HSTS ────────────────────────────────────────────────
+    # Memaksa browser hanya menggunakan HTTPS selama 1 tahun.
+    # 'preload' mendaftarkan domain ke daftar HSTS browser global.
+    # PASTIKAN website sudah full-HTTPS sebelum mengaktifkan ini.
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+
+    # ── 2. Anti MIME Sniffing ──────────────────────────────────
+    # Mencegah browser menebak-nebak tipe file (bisa dieksploitasi).
+    X-Content-Type-Options = "nosniff"
+
+    # ── 3. Anti-Clickjacking ──────────────────────────────────
+    # Mencegah halaman dimuat dalam iframe oleh situs lain.
+    # Diganti SAMEORIGIN (bukan DENY) karena Google Maps embed
+    # membutuhkan iframe dari domain sendiri agar tidak error.
+    X-Frame-Options = "SAMEORIGIN"
+
+    # ── 4. Referrer Policy ────────────────────────────────────
+    # Mengirim referrer hanya ke origin yang sama (HTTPS→HTTPS),
+    # tidak bocor ke situs luar. Lebih aman dari 'no-referrer'
+    # karena masih bisa berfungsi untuk analytics internal.
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+    # ── 5. Permissions Policy ─────────────────────────────────
+    # Menonaktifkan akses ke fitur hardware sensitif.
+    # 'payment=(self)' dipertahankan karena ada proses checkout.
+    Permissions-Policy = "accelerometer=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(self), usb=(), interest-cohort=()"
+
+    # ── 6. Content Security Policy (CSP) ──────────────────────
+    # INI BAGIAN TERPENTING. Versi asli terlalu ketat sehingga
+    # akan MEMBLOKIR Tailwind, Lucide, Bootstrap, Google Fonts,
+    # dan gambar produk — website akan rusak total di production.
+    #
+    # Penjelasan setiap direktif:
+    #
+    #  default-src 'self'
+    #    → Fallback: hanya izinkan resource dari domain sendiri.
+    #
+    #  script-src 'self' 'unsafe-inline'
+    #    cdn.tailwindcss.com unpkg.com cdn.jsdelivr.net
+    #    → Mengizinkan CDN yang dipakai. 'unsafe-inline' diperlukan
+    #      karena ada <script> inline di HTML (cart, lucide.createIcons, dll).
+    #      Idealnya diganti dengan 'nonce-' di masa depan.
+    #
+    #  style-src 'self' 'unsafe-inline'
+    #    fonts.googleapis.com cdn.jsdelivr.net
+    #    → Google Fonts stylesheet & Bootstrap CSS dari CDN.
+    #
+    #  font-src 'self' fonts.gstatic.com data:
+    #    → File font aktual dimuat dari fonts.gstatic.com (bukan googleapis).
+    #
+    #  img-src 'self' data: https:
+    #    → Mengizinkan semua gambar HTTPS (termasuk CDN produk).
+    #      Menggunakan 'https:' bukan wildcard karena lebih aman.
+    #
+    #  frame-src https://www.google.com https://maps.google.com
+    #    → Mengizinkan Google Maps embed iframe.
+    #
+    #  connect-src 'self' https://wa.me
+    #    → Fetch/XHR hanya ke domain sendiri + WhatsApp redirect.
+    #
+    #  object-src 'none'
+    #    → Melarang plugin lama (Flash, dll). Tidak ada yang dipakai.
+    #
+    #  base-uri 'self'
+    #    → Mencegah injeksi tag <base> dari sumber lain.
+    #
+    #  form-action 'self' https://wa.me
+    #    → Form hanya boleh submit ke domain sendiri atau WhatsApp.
+    #
+    #  frame-ancestors 'none'
+    #    → Melarang halaman ini di-embed di iframe situs lain
+    #      (berlapis dengan X-Frame-Options).
+    #
+    #  upgrade-insecure-requests
+    #    → Otomatis upgrade semua request HTTP → HTTPS.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; frame-src https://www.google.com https://maps.google.com; connect-src 'self' https://wa.me; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; frame-ancestors 'none'; upgrade-insecure-requests;"
+
+    # ── 7. Cross-Origin Policies ──────────────────────────────
+    # Cross-Origin-Embedder-Policy diubah dari 'credentialless'
+    # ke 'unsafe-none' karena 'credentialless' akan memblokir
+    # Google Maps iframe dan gambar CDN lintas origin.
+    # Untuk website konten publik ini sudah cukup aman.
+    Cross-Origin-Embedder-Policy = "unsafe-none"
+    Cross-Origin-Opener-Policy   = "same-origin"
+    Cross-Origin-Resource-Policy = "cross-origin"
+
+    # ── 8. XSS Protection (Legacy) ────────────────────────────
+    # Untuk browser lama (IE, Chrome <78). Browser modern
+    # sudah mengandalkan CSP, header ini sebagai lapisan tambahan.
+    X-XSS-Protection = "1; mode=block"

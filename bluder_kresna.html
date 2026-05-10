@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; font-src https:; connect-src https:; frame-src https://www.google.com https://maps.google.com;">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Bluder Kresna - The Best Bluder From Madiun</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"integrity="sha384-ENjdO4Dr2bkBIFxQpeoYz1DhZL1z9gqQ8K/ux1DPZWS9yuk3F7S3w7Dtw3"crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+   	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"rel="stylesheet"integrity="sha384-9ndCyUa6mY5p1hYz0v7jM1piRnbZ0zY1z9gqQ8K/ux1DPZWS9yuk3F7S3w7Dtw3"crossorigin="anonymous">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6B3F1D',
+                        'primary-dark': '#4A2C14',
+                        'primary-light': '#8B5E3C',
+                        secondary: '#E8D3B3',
+                        'secondary-light': '#F5ECD9',
+                        'secondary-dark': '#D4B896',
+                        accent: '#E67E22',
+                        'accent-light': '#F39C12',
+                        'accent-dark': '#D35400',
+                        button: '#2E7D32',
+                        'button-hover': '#256628',
+                        'button-light': '#43A047',
+                        textmain: '#222222',
+                        'text-light': '#555555',
+                        'text-muted': '#888888',
+                    },
+                    fontFamily: {
+                        heading: ['Playfair Display', 'serif'],
+                        body: ['Poppins', 'sans-serif'],
+                    },
+                    borderRadius: { 'btn': '20px' }
+                }
+            }
+        }
+    </script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{font-family:'Poppins',sans-serif;color:#222222;overflow-x:hidden}
+        ::-webkit-scrollbar{width:8px}
+        ::-webkit-scrollbar-track{background:#E8D3B3}
+        ::-webkit-scrollbar-thumb{background:#6B3F1D;border-radius:4px}
+        @keyframes fadeInLeft{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+        @keyframes fadeInRight{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+        @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+        @keyframes pulse-glow{0%,100%{box-shadow:0 0 5px rgba(46,125,50,0.4)}50%{box-shadow:0 0 20px rgba(46,125,50,0.6)}}
+        @keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes cartBounce{0%{transform:scale(1)}30%{transform:scale(1.3)}60%{transform:scale(0.9)}100%{transform:scale(1)}}
+        @keyframes toastIn{from{opacity:0;transform:translateY(20px) scale(0.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+        @keyframes toastOut{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-10px) scale(0.95)}}
+        @keyframes pageIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+        .animate-on-scroll{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+        .animate-on-scroll.visible{opacity:1;transform:translateY(0)}
+        .animate-on-scroll.from-left{transform:translateX(-40px)}
+        .animate-on-scroll.from-left.visible{transform:translateX(0)}
+        .animate-on-scroll.from-right{transform:translateX(40px)}
+        .animate-on-scroll.from-right.visible{transform:translateX(0)}
+        .float-animation{animation:float 3s ease-in-out infinite}
+        .cart-bounce{animation:cartBounce .4s ease}
+        .wood-bg{background:linear-gradient(135deg,#5C3519 0%,#6B3F1D 25%,#7A4B28 50%,#6B3F1D 75%,#5C3519 100%);position:relative}
+        .wood-bg::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 3px,rgba(0,0,0,.03) 3px,rgba(0,0,0,.03) 4px);pointer-events:none}
+        .nav-link{position:relative;padding-bottom:4px}
+        .nav-link::after{content:'';position:absolute;bottom:-2px;left:50%;width:0;height:2px;background:#fff;transition:all .3s ease;transform:translateX(-50%)}
+        .nav-link:hover::after{width:100%}
+        .product-card{transition:all .4s cubic-bezier(.4,0,.2,1)}
+        .product-card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 20px 40px rgba(107,63,29,.15)}
+        .testimonial-scroll{scrollbar-width:none;-ms-overflow-style:none}
+        .testimonial-scroll::-webkit-scrollbar{display:none}
+        .secure-badge{animation:pulse-glow 2s ease-in-out infinite}
+        .section-spacing{padding:100px 0}
+        @media(max-width:768px){.section-spacing{padding:60px 0}}
+        .icon-circle{width:90px;height:90px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:0 4px 15px rgba(107,63,29,.12);transition:all .3s ease}
+        .icon-circle:hover{transform:scale(1.1);box-shadow:0 8px 25px rgba(107,63,29,.2)}
+        .secure-notification{animation:slideDown .5s ease-out}
+        .hamburger span{transition:all .3s ease}
+        .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+        .hamburger.active span:nth-child(2){opacity:0}
+        .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(7px,-6px)}
+        .batik-divider{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 0}
+        .batik-divider .diamond{width:12px;height:12px;background:#E67E22;transform:rotate(45deg);opacity:.6}
+        .batik-divider .line{width:80px;height:2px;background:linear-gradient(90deg,transparent,#E67E22,transparent);opacity:.4}
+        .logo-circle{position:relative;width:48px;height:48px;border-radius:50%;overflow:hidden;border:2.5px solid rgba(255,255,255,.35);box-shadow:0 2px 10px rgba(0,0,0,.25),inset 0 0 0 3px rgba(232,211,179,.15);flex-shrink:0;background:#fff}
+        @media(min-width:768px){.logo-circle{width:56px;height:56px;border-width:3px}}
+        .logo-circle img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;filter:contrast(1.15) brightness(1.05) saturate(1.1)}
+        .cart-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s ease}
+        .cart-overlay.open{opacity:1;pointer-events:auto}
+        .cart-drawer{position:fixed;top:0;right:0;z-index:210;width:100%;max-width:420px;height:100vh;background:#fff;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.15)}
+        .cart-drawer.open{transform:translateX(0)}
+        @media(max-width:480px){.cart-drawer{max-width:100%}}
+        .cart-item-enter{animation:toastIn .3s ease forwards}
+        .qty-btn{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:16px;cursor:pointer;transition:all .2s ease;border:none;user-select:none}
+        .qty-btn:hover{transform:scale(1.1)}
+        .toast-container{position:fixed;bottom:90px;right:24px;z-index:300;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+        @media(max-width:640px){.toast-container{right:16px;left:16px;align-items:center;bottom:80px}}
+        .toast{background:#2E7D32;color:#fff;padding:12px 20px;border-radius:16px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:500;box-shadow:0 8px 24px rgba(46,125,50,.3);display:flex;align-items:center;gap:8px;animation:toastIn .3s ease forwards;max-width:320px}
+        .toast.removing{animation:toastOut .3s ease forwards}
+        .map-wrapper{position:relative;width:100%;height:300px;overflow:hidden}
+        @media(min-width:768px){.map-wrapper{height:340px}}
+        .map-wrapper iframe{width:100%;height:100%;border:none}
+        .map-overlay-btn{position:absolute;bottom:12px;right:12px;z-index:10;background:#fff;color:#222;font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;padding:10px 16px;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.15);display:flex;align-items:center;gap:6px;text-decoration:none;transition:all .2s ease;cursor:pointer;border:none}
+        .map-overlay-btn:hover{background:#E67E22;color:#fff;transform:scale(1.05);box-shadow:0 6px 20px rgba(230,126,34,.4)}
+        .map-fallback{width:100%;height:100%;background:linear-gradient(135deg,#E8D3B3,#F5ECD9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+        .info-page-overlay{position:fixed;inset:0;z-index:250;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s ease}
+        .info-page-overlay.open{opacity:1;pointer-events:auto}
+        .info-page{position:fixed;inset:0;z-index:260;background:#FDFBF7;transform:translateY(100%);transition:transform .4s cubic-bezier(.4,0,.2,1);overflow-y:auto}
+        .info-page.open{transform:translateY(0)}
+        .info-page-inner{animation:pageIn .5s ease .2s both}
+        .info-page .page-section{border-bottom:1px solid #E8D3B3}
+        .info-page .page-section:last-child{border-bottom:none}
+        .faq-item{border:1px solid #E8D3B3;border-radius:16px;overflow:hidden;transition:all .3s ease}
+        .faq-item:hover{border-color:#D4B896}
+        .faq-q{cursor:pointer;transition:all .2s ease}
+        .faq-q:hover{background:#F5ECD9}
+        .faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s ease}
+        .faq-item.active .faq-a{max-height:500px}
+        .faq-item.active .faq-chevron{transform:rotate(180deg)}
+        .faq-chevron{transition:transform .3s ease}
+        /* ORDER FORM */
+        .order-form-panel{display:none;flex-direction:column;gap:0}
+        .order-form-panel.active{display:flex}
+        .form-group{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+        .form-label{font-family:'Poppins',sans-serif;font-size:12px;font-weight:600;color:#555555;letter-spacing:0.02em}
+        .form-input{font-family:'Poppins',sans-serif;font-size:14px;color:#222222;border:1.5px solid #E8D3B3;border-radius:12px;padding:10px 14px;outline:none;transition:border-color .2s,box-shadow .2s;background:#FDFBF7}
+        .form-input:focus{border-color:#E67E22;box-shadow:0 0 0 3px rgba(230,126,34,.12)}
+        .form-input.error{border-color:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.1)}
+        .form-error{font-family:'Poppins',sans-serif;font-size:11px;color:#ef4444;display:none}
+        .form-error.show{display:block}
+        .payment-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+        .payment-opt{display:flex;align-items:center;gap:8px;border:1.5px solid #E8D3B3;border-radius:12px;padding:10px 12px;cursor:pointer;transition:all .2s;background:#FDFBF7;user-select:none}
+        .payment-opt:hover{border-color:#D4B896;background:#F5ECD9}
+        .payment-opt.selected{border-color:#E67E22;background:rgba(230,126,34,.08)}
+        .payment-opt input{accent-color:#E67E22;width:15px;height:15px;cursor:pointer;flex-shrink:0}
+        .payment-opt-label{font-family:'Poppins',sans-serif;font-size:12px;font-weight:500;color:#222;cursor:pointer;line-height:1.3}
+        .sub-payment-panel{display:none;margin-top:10px;border-radius:12px;border:1.5px solid #E8D3B3;background:#FDFBF7;overflow:hidden;animation:subFadeIn .2s ease}
+        .sub-payment-panel.show{display:block}
+        @keyframes subFadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+        .sub-payment-title{font-family:'Poppins',sans-serif;font-size:11px;font-weight:600;color:#888;letter-spacing:.03em;padding:10px 14px 6px;border-bottom:1px solid #E8D3B3}
+        .sub-opt{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;transition:background .15s;border-bottom:1px solid #F0E6D3}
+        .sub-opt:last-child{border-bottom:none}
+        .sub-opt:hover{background:#F5ECD9}
+        .sub-opt.active{background:rgba(230,126,34,.08)}
+        .sub-opt input{accent-color:#E67E22;width:14px;height:14px;flex-shrink:0;cursor:pointer}
+        .sub-opt-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+        .sub-opt-text{font-family:'Poppins',sans-serif;font-size:12px;font-weight:500;color:#222}
+        .sub-opt-desc{font-family:'Poppins',sans-serif;font-size:10px;color:#888;margin-top:1px}
+        .form-back-btn{display:flex;align-items:center;gap:6px;background:none;border:none;font-family:'Poppins',sans-serif;font-size:13px;color:#888888;cursor:pointer;padding:0;transition:color .2s;margin-bottom:16px}
+        .form-back-btn:hover{color:#222}
+        .form-section-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#222222;margin-bottom:16px}
+        .cart-items-panel{display:flex;flex-direction:column}
+    </style>
+</head>
+<body class="bg-white">
+
+    <div id="secureNotif" class="secure-notification fixed top-0 left-0 right-0 z-[100] bg-button text-white text-center py-2 text-sm font-body flex items-center justify-center gap-2">
+        <i data-lucide="shield-check" class="w-4 h-4"></i>
+        <span>Koneksi Anda Aman — Website dilindungi HTTPS/SSL</span>
+        <button onclick="document.getElementById('secureNotif').style.display='none'" class="ml-4 hover:opacity-70 transition-opacity"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav id="navbar" class="wood-bg sticky top-0 z-50 shadow-lg transition-all duration-300" style="height:80px;">
+        <div class="max-w-[1440px] mx-auto h-full px-4 sm:px-6 md:px-10 flex items-center justify-between relative z-10">
+            <a href="#home" class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <div class="logo-circle"><img src="https://z-cdn-media.chatglm.cn/files/1c161d46-fefb-445e-b572-5cd5bd80093e.jpeg?auth_key=1875381293-985f2f16d1764cdda90b279375f18a84-0-c1256ace1ee5f77b703546d57efc9e28" alt="Logo" loading="eager"></div>
+                <div class="hidden sm:block"><span class="font-heading text-white font-bold text-sm sm:text-base md:text-lg tracking-wide drop-shadow-md">Bluder Kresna</span></div>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="bluder_kresna.html" class="nav-link text-white font-body text-sm font-medium tracking-wide hover:text-secondary transition-colors">Home</a>
+                <a href="tentang.html" class="nav-link text-white font-body text-sm font-medium tracking-wide hover:text-secondary transition-colors">Tentang</a>
+                <a href="product.html" class="nav-link text-white font-body text-sm font-medium tracking-wide hover:text-secondary transition-colors">Produk</a>
+                <a href="lokasi.html" class="nav-link text-white font-body text-sm font-medium tracking-wide hover:text-secondary transition-colors">Lokasi</a>
+            </div>
+            <div class="flex items-center gap-3 sm:gap-4">
+                <button id="cartBtn" class="text-white hover:text-secondary transition-colors relative p-1" aria-label="Keranjang"><i data-lucide="shopping-cart" class="w-5 h-5 sm:w-6 sm:h-6"></i><span id="cartCount" class="absolute -top-1 -right-1 sm:-top-2 sm:-right-2 bg-accent text-white text-[10px] sm:text-xs font-bold min-w-[18px] sm:min-w-[20px] h-[18px] sm:h-[20px] rounded-full flex items-center justify-center transition-transform duration-200 hidden">0</span></button>
+                <button id="hamburgerBtn" class="hamburger md:hidden flex flex-col gap-1.5 p-1.5" aria-label="Menu"><span class="block w-5 h-0.5 bg-white"></span><span class="block w-5 h-0.5 bg-white"></span><span class="block w-5 h-0.5 bg-white"></span></button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="md:hidden hidden bg-primary-dark/95 backdrop-blur-md absolute top-full left-0 right-0 shadow-xl">
+           <div class="flex flex-col p-5 gap-3">
+                <a href="bluder_kresna.html" class="mobile-link text-white font-body text-base font-medium py-2.5 border-b border-white/10 hover:text-secondary transition-colors">Home</a>
+                <a href="tentang.html" class="mobile-link text-white font-body text-base font-medium py-2.5 border-b border-white/10 hover:text-secondary transition-colors">Tentang</a>
+                <a href="product.html" class="mobile-link text-white font-body text-base font-medium py-2.5 border-b border-white/10 hover:text-secondary transition-colors">Produk</a>
+                <a href="lokasi.html" class="mobile-link text-white font-body text-base font-medium py-2.5 border-b border-white/10 hover:text-secondary transition-colors">Lokasi</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CART -->
+    <div id="cartOverlay" class="cart-overlay" onclick="closeCart()"></div>
+    <div id="cartDrawer" class="cart-drawer">
+        <div class="flex items-center justify-between p-4 sm:p-5 border-b border-gray-100">
+            <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center"><i data-lucide="shopping-cart" class="w-5 h-5 text-accent"></i></div><div><h3 id="cartDrawerTitle" class="font-heading text-lg font-bold text-textmain">Keranjang</h3><p id="cartItemCount" class="font-body text-text-muted text-xs">0 item</p></div></div>
+            <button onclick="closeCart()" class="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center transition-colors" aria-label="Tutup"><i data-lucide="x" class="w-5 h-5 text-text-light"></i></button>
+        </div>
+
+        <!-- PANEL KERANJANG -->
+        <div id="cartItemsPanel" class="cart-items-panel flex-1 overflow-y-auto p-4 sm:p-5">
+            <div id="cartEmpty" class="flex flex-col items-center justify-center h-full text-center py-10"><div class="w-24 h-24 rounded-full bg-secondary/50 flex items-center justify-center mb-5"><i data-lucide="shopping-bag" class="w-10 h-10 text-text-muted/50"></i></div><h4 class="font-heading text-xl font-bold text-textmain mb-2">Keranjang Kosong</h4><p class="font-body text-text-muted text-sm mb-6 max-w-[250px]">Yuk pilih varian bluder favoritmu!</p><button onclick="closeCart()" class="bg-button hover:bg-button-hover text-white font-body font-semibold text-sm px-6 py-3 rounded-btn transition-all duration-300">Mulai Belanja</button></div>
+            <div id="cartItemsList" class="space-y-3 hidden"></div>
+        </div>
+        <div id="cartFooter" class="border-t border-gray-100 p-4 sm:p-5 hidden">
+            <div class="flex items-center justify-between mb-2"><span class="font-body text-text-light text-sm">Subtotal</span><span id="cartSubtotal" class="font-body text-textmain font-semibold text-sm">Rp0</span></div>
+            <div class="flex items-center justify-between mb-4"><span class="font-heading text-textmain font-bold text-lg">Total</span><span id="cartTotal" class="font-heading text-accent font-bold text-xl">Rp0</span></div>
+            <button onclick="showOrderForm()" class="w-full bg-button hover:bg-button-hover text-white font-body font-semibold text-base py-4 rounded-btn transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-2"><i data-lucide="clipboard-list" class="w-5 h-5"></i> Lanjut Pesan</button>
+            <button onclick="clearCart()" class="w-full mt-2 text-text-muted hover:text-red-500 font-body text-sm py-2 transition-colors flex items-center justify-center gap-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Kosongkan Keranjang</button>
+        </div>
+
+        <!-- PANEL FORM DATA DIRI -->
+        <div id="orderFormPanel" class="order-form-panel flex-1 overflow-y-auto p-4 sm:p-5">
+            <button class="form-back-btn" onclick="hideOrderForm()">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke Keranjang
+            </button>
+            <p class="form-section-title">Data Pengiriman</p>
+
+            <!-- Ringkasan pesanan -->
+            <div id="formOrderSummary" class="bg-secondary-light/60 rounded-2xl p-4 mb-5 border border-secondary/40"></div>
+
+            <!-- Nama -->
+            <div class="form-group">
+                <label class="form-label" for="inputNama">Nama Lengkap <span style="color:#ef4444">*</span></label>
+                <input id="inputNama" class="form-input" type="text" placeholder="Contoh: Budi Santoso" autocomplete="name" oninput="clearFieldError('inputNama','errNama')">
+                <span id="errNama" class="form-error">Nama tidak boleh kosong.</span>
+            </div>
+
+            <!-- Nomor Telepon -->
+            <div class="form-group">
+                <label class="form-label" for="inputTelp">Nomor Telepon / WhatsApp <span style="color:#ef4444">*</span></label>
+                <input id="inputTelp" class="form-input" type="tel" placeholder="Contoh: 08123456789" autocomplete="tel" oninput="clearFieldError('inputTelp','errTelp')">
+                <span id="errTelp" class="form-error">Masukkan nomor telepon yang valid.</span>
+            </div>
+
+            <!-- Alamat -->
+            <div class="form-group">
+                <label class="form-label" for="inputAlamat">Alamat Pengiriman <span style="color:#ef4444">*</span></label>
+                <textarea id="inputAlamat" class="form-input" rows="3" placeholder="Jalan, nomor rumah, kelurahan, kota..." autocomplete="street-address" oninput="clearFieldError('inputAlamat','errAlamat')" style="resize:none;"></textarea>
+                <span id="errAlamat" class="form-error">Alamat tidak boleh kosong.</span>
+            </div>
+
+            <!-- Metode Pembayaran -->
+            <div class="form-group">
+                <label class="form-label">Metode Pembayaran <span style="color:#ef4444">*</span></label>
+                <div class="payment-options" id="paymentOptions">
+                    <!-- Transfer Bank -->
+                    <label class="payment-opt" id="optBank" onclick="selectMainPayment(this,'bank')">
+                        <input type="radio" name="payment" value="bank">
+                        <div>
+                            <div class="payment-opt-label">🏦 Transfer Bank</div>
+                            <div style="font-family:'Poppins',sans-serif;font-size:10px;color:#888;margin-top:2px">BCA / BRI / Mandiri</div>
+                        </div>
+                    </label>
+                    <!-- QRIS -->
+                    <label class="payment-opt" id="optQris" onclick="selectMainPayment(this,'qris')">
+                        <input type="radio" name="payment" value="qris">
+                        <div>
+                            <div class="payment-opt-label">📱 QRIS</div>
+                            <div style="font-family:'Poppins',sans-serif;font-size:10px;color:#888;margin-top:2px">Semua aplikasi</div>
+                        </div>
+                    </label>
+                    <!-- E-Wallet -->
+                    <label class="payment-opt" id="optEwallet" onclick="selectMainPayment(this,'ewallet')">
+                        <input type="radio" name="payment" value="ewallet">
+                        <div>
+                            <div class="payment-opt-label">💚 E-Wallet</div>
+                            <div style="font-family:'Poppins',sans-serif;font-size:10px;color:#888;margin-top:2px">GoPay / OVO / DANA</div>
+                        </div>
+                    </label>
+                    <!-- COD -->
+                    <label class="payment-opt" id="optCod" onclick="selectMainPayment(this,'cod')">
+                        <input type="radio" name="payment" value="cod">
+                        <div>
+                            <div class="payment-opt-label">💵 COD / Cash</div>
+                            <div style="font-family:'Poppins',sans-serif;font-size:10px;color:#888;margin-top:2px">Bayar di tempat</div>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Sub-panel Transfer Bank -->
+                <div class="sub-payment-panel" id="subBank">
+                    <div class="sub-payment-title">Pilih Bank Tujuan</div>
+                    <div class="sub-opt" onclick="selectSubPayment(this,'Transfer Bank BCA')">
+                        <input type="radio" name="subpayment" value="Transfer Bank BCA">
+                        <div class="sub-opt-icon" style="background:#005DAA22">🔵</div>
+                        <div>
+                            <div class="sub-opt-text">BCA (Bank Central Asia)</div>
+                            <div class="sub-opt-desc">No. Rek: 1234567890 a.n Bluder Kresna</div>
+                        </div>
+                    </div>
+                    <div class="sub-opt" onclick="selectSubPayment(this,'Transfer Bank BRI')">
+                        <input type="radio" name="subpayment" value="Transfer Bank BRI">
+                        <div class="sub-opt-icon" style="background:#00529B22">🔷</div>
+                        <div>
+                            <div class="sub-opt-text">BRI (Bank Rakyat Indonesia)</div>
+                            <div class="sub-opt-desc">No. Rek: 0987654321 a.n Bluder Kresna</div>
+                        </div>
+                    </div>
+                    <div class="sub-opt" onclick="selectSubPayment(this,'Transfer Bank Mandiri')">
+                        <input type="radio" name="subpayment" value="Transfer Bank Mandiri">
+                        <div class="sub-opt-icon" style="background:#00529B22">🟡</div>
+                        <div>
+                            <div class="sub-opt-text">Mandiri</div>
+                            <div class="sub-opt-desc">No. Rek: 1122334455 a.n Bluder Kresna</div>
+                        </div>
+                    </div>
+                    <div class="sub-opt" onclick="selectSubPayment(this,'Transfer Bank BSI')">
+                        <input type="radio" name="subpayment" value="Transfer Bank BSI">
+                        <div class="sub-opt-icon" style="background:#1B5E2022">🟢</div>
+                        <div>
+                            <div class="sub-opt-text">BSI (Bank Syariah Indonesia)</div>
+                            <div class="sub-opt-desc">No. Rek: 5566778899 a.n Bluder Kresna</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-panel E-Wallet -->
+                <div class="sub-payment-panel" id="subEwallet">
+                    <div class="sub-payment-title">Pilih E-Wallet</div>
+                    <div class="sub-opt" onclick="selectSubPayment(this,'GoPay')">
+                        <input type="radio" name="subpayment" value="GoPay">
+                        <div class="sub-opt-icon" style="background:#00AED622">🟢</div>
+                        <div>
+                            <div class="sub-opt-text">GoPay</div>
+                            <div class="sub-opt-desc">No: 0851-0477-7800</div>
+                        </div>
+                    </div>
+                    <div class="sub-opt" onclick="selectSubPayment(this,'OVO')">
+                        <input type="radio" name="subpayment" value="OVO">
+                        <div class="sub-opt-icon" style="background:#4C3F9122">🟣</div>
+                        <div>
+                            <div class="sub-opt-text">OVO</div>
+                            <div class="sub-opt-desc">No: 0851-0477-7800</div>
+                        </div>
+                    </div>
+                    <div class="sub-opt" onclick="selectSubPayment(this,'DANA')">
+                        <input type="radio" name="subpayment" value="DANA">
+                        <div class="sub-opt-icon" style="background:#108EE922">🔵</div>
+                        <div>
+                            <div class="sub-opt-text">DANA</div>
+                            <div class="sub-opt-desc">No: 0851-0477-7800</div>
+                        </div>
+                    </div>
+                    <div class="sub-opt" onclick="selectSubPayment(this,'ShopeePay')">
+                        <input type="radio" name="subpayment" value="ShopeePay">
+                        <div class="sub-opt-icon" style="background:#EE4D2D22">🔴</div>
+                        <div>
+                            <div class="sub-opt-text">ShopeePay</div>
+                            <div class="sub-opt-desc">No: 0851-0477-7800</div>
+                        </div>
+                    </div>
+                </div>
+
+                <span id="errPayment" class="form-error">Pilih metode pembayaran.</span>
+                <span id="errSubPayment" class="form-error" style="display:none">Pilih bank atau e-wallet tujuan.</span>
+            </div>
+
+            <!-- Catatan -->
+            <div class="form-group">
+                <label class="form-label" for="inputCatatan">Catatan Tambahan <span style="font-weight:400;color:#aaa">(opsional)</span></label>
+                <textarea id="inputCatatan" class="form-input" rows="2" placeholder="Contoh: tolong dibungkus rapi, ada tambahan dus, dll." style="resize:none;"></textarea>
+            </div>
+        </div>
+
+        <!-- TOMBOL SUBMIT FORM -->
+        <div id="orderFormFooter" class="border-t border-gray-100 p-4 sm:p-5 hidden">
+            <button onclick="submitOrderForm()" class="w-full bg-button hover:bg-button-hover text-white font-body font-semibold text-base py-4 rounded-btn transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-2"><i data-lucide="message-circle" class="w-5 h-5"></i> Pesan via WhatsApp</button>
+        </div>
+    </div>
+
+    <!-- INFO PAGE -->
+    <div id="infoPageOverlay" class="info-page-overlay" onclick="closeInfoPage()"></div>
+    <div id="infoPage" class="info-page"><div id="infoPageContent" class="info-page-inner"></div></div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- HERO -->
+    <section id="home" class="min-h-screen flex items-center relative overflow-hidden" style="background:linear-gradient(135deg,#F5ECD9 0%,#E8D3B3 30%,#FFF9F0 70%,#FFFFFF 100%);">
+        <div class="absolute top-20 right-10 w-72 h-72 bg-accent/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 left-10 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
+        <div class="max-w-[1440px] mx-auto px-6 md:px-10 w-full grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center py-20 lg:py-0">
+            <div class="order-2 lg:order-1 text-center lg:text-left" style="animation:fadeInLeft 1s ease-out .3s both">
+                <div class="batik-divider justify-center lg:justify-start mb-6"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+                <h1 class="font-heading text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight text-textmain mb-6">The Best<br><span class="text-accent">Bluder</span> For You!</h1>
+                <p class="font-body text-text-light text-base md:text-lg leading-relaxed max-w-lg mx-auto lg:mx-0 mb-8">Nikmati Bluder Kresna dengan Cita Rasa Istimewa yang dibuat dari bahan berkualitas tinggi dan resep turun-temurun khas Madiun.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="#produk" class="inline-flex items-center justify-center gap-2 bg-button hover:bg-button-hover text-white font-body font-semibold text-base px-8 py-4 rounded-btn transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"><i data-lucide="shopping-bag" class="w-5 h-5"></i> Pesan Sekarang</a>
+                    <a href="#tentang" class="inline-flex items-center justify-center gap-2 border-2 border-primary text-primary hover:bg-primary hover:text-white font-body font-semibold text-base px-8 py-4 rounded-btn transition-all duration-300"><i data-lucide="info" class="w-5 h-5"></i> Kenali Kami</a>
+                </div>
+                <div class="flex items-center gap-6 mt-8 justify-center lg:justify-start flex-wrap">
+                    <div class="flex items-center gap-2 text-text-muted text-sm"><i data-lucide="shield-check" class="w-4 h-4 text-button"></i>Halal Certified</div>
+                    <div class="flex items-center gap-2 text-text-muted text-sm"><i data-lucide="star" class="w-4 h-4 text-accent"></i>4.9 Rating</div>
+                    <div class="flex items-center gap-2 text-text-muted text-sm"><i data-lucide="truck" class="w-4 h-4 text-primary"></i>Free Delivery</div>
+                </div>
+            </div>
+            <div class="order-1 lg:order-2 flex justify-center" style="animation:fadeInRight 1s ease-out .6s both">
+                <div class="relative float-animation">
+                    <div class="absolute inset-0 bg-accent/10 rounded-[40px] rotate-3 scale-95"></div>
+                    <img src="https://z-cdn-media.chatglm.cn/files/9a0d63a9-abc8-4394-bff0-98cc4ff00f4b.jpeg?auth_key=1875381293-8144e69d1ffb403b9a76581f15ff9160-0-d39e1c118cf78b14bc32e99432e3de4c" alt="Bluder Kresna Box" class="relative w-full max-w-md lg:max-w-lg rounded-[32px] shadow-2xl object-cover" loading="lazy">
+                    <div class="absolute -bottom-4 -left-4 bg-accent text-white font-body font-bold text-sm px-4 py-2 rounded-btn shadow-lg">🔥 Best Seller Madiun</div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50 animate-bounce"><span class="text-text-muted text-xs font-body">Scroll Down</span><i data-lucide="chevron-down" class="w-5 h-5 text-text-muted"></i></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="tentang" class="section-spacing relative" style="background:linear-gradient(180deg,#E8D3B3 0%,#F5ECD9 100%);">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent"></div>
+        <div class="max-w-[1440px] mx-auto px-6 md:px-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="animate-on-scroll from-left">
+                    <div class="batik-divider justify-start mb-4"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+                    <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-textmain leading-tight mb-6">Mengenal Lebih Dekat<br><span class="text-accent">Bluder Kresna</span></h2>
+                    <p class="font-body text-text-light text-base md:text-lg leading-relaxed mb-4">Bluder Kresna adalah produsen bluder khas Madiun yang telah melayani masyarakat selama bertahun-tahun dengan kualitas yang terjaga. Kresna menjadi salah satu oleh-oleh favorit di Madiun dengan varian klasik seperti original, kismis, keju, dan coklat.</p>
+                    <p class="font-body text-text-light text-base md:text-lg leading-relaxed mb-8">Bagi sebagian masyarakat, bluder bukan sekedar makanan, tetapi juga simbol tradisi dan kebersamaan. Setiap gigitan membawa kenangan hangat keluarga dan kekayaan kuliner Nusantara yang patut dibanggakan.</p>
+                </div>
+                <div class="animate-on-scroll from-right">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-primary/10 rounded-[40px] -rotate-2"></div>
+                        <img src="https://z-cdn-media.chatglm.cn/files/cb9aa978-7292-4f93-b7b7-37ae171f7e9b.jpeg?auth_key=1875381293-90ff6b2ee10043cb81b6366086fbaf72-0-b2e1a777c4566fbc9148dd4ad36c3a74" alt="Produk" class="relative w-full rounded-[32px] shadow-2xl object-cover" loading="lazy">
+                        <div class="absolute -bottom-6 left-6 right-6 bg-white rounded-2xl shadow-xl p-4 flex justify-around">
+                            <div class="text-center"><div class="font-heading text-2xl font-bold text-accent">10+</div><div class="font-body text-xs text-text-muted">Tahun</div></div>
+                            <div class="w-px bg-secondary-dark"></div>
+                            <div class="text-center"><div class="font-heading text-2xl font-bold text-accent">50K+</div><div class="font-body text-xs text-text-muted">Terjual</div></div>
+                            <div class="w-px bg-secondary-dark"></div>
+                            <div class="text-center"><div class="font-heading text-2xl font-bold text-accent">4.9</div><div class="font-body text-xs text-text-muted">Rating</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="produk" class="section-spacing relative" style="background:linear-gradient(180deg,#FFFFFF 0%,#F5ECD9 50%,#FFFFFF 100%);">
+        <div class="max-w-[1440px] mx-auto px-6 md:px-10">
+            <div class="text-center mb-16 animate-on-scroll">
+                <div class="batik-divider mb-4"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+                <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-textmain mb-4">VARIAN MENU <span class="text-accent">BLUDER KRESNA</span></h2>
+                <p class="font-body text-text-light text-base md:text-lg max-w-2xl mx-auto">Pilih varian bluder favorit Anda, dibuat fresh dari oven setiap hari.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+                <div class="product-card bg-white rounded-[24px] overflow-hidden shadow-lg relative animate-on-scroll" style="transition-delay:.1s"><div class="absolute top-4 left-4 z-10 bg-accent text-white font-body font-bold text-xs px-3 py-1.5 rounded-full shadow-md">★ Best Seller</div><div class="overflow-hidden"><img src="https://z-cdn-media.chatglm.cn/files/a917cbbd-4c60-4b6a-9db9-636aa4a8f6c1.jpeg?auth_key=1875381293-6cbb697fe2434d7d94e7348aff9e5cd7-0-09c7a60ac95802ecb27f52785f33624e" alt="Original" class="w-full h-56 object-cover transition-transform duration-500 hover:scale-110" loading="lazy"></div><div class="p-5"><h3 class="font-heading text-xl font-bold text-textmain mb-1">Original</h3><p class="font-body text-text-muted text-sm mb-3">Cita rasa klasik otentik Madiun</p><div class="flex items-center justify-between"><span class="font-heading text-2xl font-bold text-accent">Rp9.000</span><button onclick="addToCart('Original',9000,this)" class="add-cart-btn bg-button hover:bg-button-hover text-white font-body font-semibold text-sm px-5 py-2.5 rounded-btn transition-all duration-300 hover:scale-105 shadow-md flex items-center gap-1.5"><i data-lucide="shopping-cart" class="w-4 h-4"></i> Pesan</button></div></div></div>
+                <div class="product-card bg-white rounded-[24px] overflow-hidden shadow-lg relative animate-on-scroll" style="transition-delay:.2s"><div class="absolute top-4 left-4 z-10 bg-accent text-white font-body font-bold text-xs px-3 py-1.5 rounded-full shadow-md">★ Best Seller</div><div class="overflow-hidden"><img src="https://z-cdn-media.chatglm.cn/files/8a3cea49-84dc-43fe-b283-d5bb9722462e.jpeg?auth_key=1875381293-ff246f078d964959bb49785380f03f5b-0-be41eaa976ed4aeb5e533799d98b0bc8" alt="Kismis" class="w-full h-56 object-cover transition-transform duration-500 hover:scale-110" loading="lazy"></div><div class="p-5"><h3 class="font-heading text-xl font-bold text-textmain mb-1">Kismis</h3><p class="font-body text-text-muted text-sm mb-3">Dengan kismis pilihan premium</p><div class="flex items-center justify-between"><span class="font-heading text-2xl font-bold text-accent">Rp9.000</span><button onclick="addToCart('Kismis',9000,this)" class="add-cart-btn bg-button hover:bg-button-hover text-white font-body font-semibold text-sm px-5 py-2.5 rounded-btn transition-all duration-300 hover:scale-105 shadow-md flex items-center gap-1.5"><i data-lucide="shopping-cart" class="w-4 h-4"></i> Pesan</button></div></div></div>
+                <div class="product-card bg-white rounded-[24px] overflow-hidden shadow-lg relative animate-on-scroll" style="transition-delay:.3s"><div class="overflow-hidden"><img src="https://z-cdn-media.chatglm.cn/files/76bdeb19-ebe0-4e1b-a975-0c131c633bd6.jpeg?auth_key=1875381293-025493ef6ffe4fa2ad47773729f1ed37-0-a1a3e1d1ee3550e26fd1cb3b8e185c3d" alt="Keju" class="w-full h-56 object-cover transition-transform duration-500 hover:scale-110" loading="lazy"></div><div class="p-5"><h3 class="font-heading text-xl font-bold text-textmain mb-1">Keju</h3><p class="font-body text-text-muted text-sm mb-3">Taburan keju gurih melimpah</p><div class="flex items-center justify-between"><span class="font-heading text-2xl font-bold text-accent">Rp9.000</span><button onclick="addToCart('Keju',9000,this)" class="add-cart-btn bg-button hover:bg-button-hover text-white font-body font-semibold text-sm px-5 py-2.5 rounded-btn transition-all duration-300 hover:scale-105 shadow-md flex items-center gap-1.5"><i data-lucide="shopping-cart" class="w-4 h-4"></i> Pesan</button></div></div></div>
+                <div class="product-card bg-white rounded-[24px] overflow-hidden shadow-lg relative animate-on-scroll" style="transition-delay:.4s"><div class="overflow-hidden"><img src="https://z-cdn-media.chatglm.cn/files/2de22072-2152-4086-b5ab-99908433223d.jpeg?auth_key=1875381293-f2a365d9a1a549388ed6491180f00956-0-7fa3803fa4be6bff8f79e4fd58ea6ebe" alt="Coklat" class="w-full h-56 object-cover transition-transform duration-500 hover:scale-110" loading="lazy"></div><div class="p-5"><h3 class="font-heading text-xl font-bold text-textmain mb-1">Coklat</h3><p class="font-body text-text-muted text-sm mb-3">Toping coklat lezat menggoda</p><div class="flex items-center justify-between"><span class="font-heading text-2xl font-bold text-accent">Rp9.000</span><button onclick="addToCart('Coklat',9000,this)" class="add-cart-btn bg-button hover:bg-button-hover text-white font-body font-semibold text-sm px-5 py-2.5 rounded-btn transition-all duration-300 hover:scale-105 shadow-md flex items-center gap-1.5"><i data-lucide="shopping-cart" class="w-4 h-4"></i> Pesan</button></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="section-spacing relative" style="background:linear-gradient(135deg,#6B3F1D 0%,#4A2C14 100%);">
+        <div class="absolute inset-0 opacity-[0.04]" style="background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='white'/%3E%3C/svg%3E&quot;);background-size:30px 30px"></div>
+        <div class="max-w-[1440px] mx-auto px-6 md:px-10 relative z-10">
+            <div class="text-center mb-16 animate-on-scroll">
+                <div class="batik-divider mb-4"><div class="line" style="background:linear-gradient(90deg,transparent,#E8D3B3,transparent)"></div><div class="diamond" style="background:#E8D3B3"></div><div class="line" style="background:linear-gradient(90deg,transparent,#E8D3B3,transparent)"></div></div>
+                <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">Why Choose <span class="text-accent">Bluder Kresna</span>?</h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+                <div class="text-center animate-on-scroll" style="transition-delay:.1s"><div class="icon-circle mx-auto mb-4"><i data-lucide="flame" class="w-8 h-8 text-accent"></i></div><h3 class="font-heading text-lg font-bold text-white mb-2">Fresh Oven</h3><p class="font-body text-secondary text-sm leading-relaxed">Dipanggang segar setiap hari langsung dari oven</p></div>
+                <div class="text-center animate-on-scroll" style="transition-delay:.2s"><div class="icon-circle mx-auto mb-4"><i data-lucide="gem" class="w-8 h-8 text-accent"></i></div><h3 class="font-heading text-lg font-bold text-white mb-2">Bahan Premium</h3><p class="font-body text-secondary text-sm leading-relaxed">Menggunakan bahan-bahan berkualitas tinggi terpilih</p></div>
+                <div class="text-center animate-on-scroll" style="transition-delay:.3s"><div class="icon-circle mx-auto mb-4"><i data-lucide="shield-check" class="w-8 h-8 text-accent"></i></div><h3 class="font-heading text-lg font-bold text-white mb-2">Halal Sertifikat</h3><p class="font-body text-secondary text-sm leading-relaxed">Tersertifikasi halal resmi untuk keamanan konsumsi</p></div>
+                <div class="text-center animate-on-scroll" style="transition-delay:.4s"><div class="icon-circle mx-auto mb-4"><i data-lucide="layers" class="w-8 h-8 text-accent"></i></div><h3 class="font-heading text-lg font-bold text-white mb-2">Beragam Varian</h3><p class="font-body text-secondary text-sm leading-relaxed">Pilihan rasa original, kismis, keju, hingga coklat</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOKASI -->
+    <section id="lokasi" class="section-spacing relative" style="background:linear-gradient(180deg,#F5ECD9 0%,#E8D3B3 100%);">
+        <div class="max-w-[1440px] mx-auto px-6 md:px-10">
+            <div class="text-center mb-16 animate-on-scroll"><div class="batik-divider mb-4"><div class="line"></div><div class="diamond"></div><div class="line"></div></div><h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-textmain mb-4">Informasi & <span class="text-accent">Lokasi</span></h2></div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
+                <div class="animate-on-scroll from-left">
+                    <div class="bg-white rounded-[24px] p-8 md:p-10 shadow-xl h-full flex flex-col justify-center">
+                        <div class="flex flex-col items-center text-center mb-8">
+                            <div class="w-28 h-28 rounded-full bg-button/10 flex items-center justify-center mb-6 secure-badge"><svg viewBox="0 0 100 100" class="w-20 h-20"><circle cx="50" cy="50" r="48" fill="none" stroke="#2E7D32" stroke-width="2"/><circle cx="50" cy="50" r="40" fill="none" stroke="#2E7D32" stroke-width="1.5"/><text x="50" y="38" text-anchor="middle" font-family="Playfair Display,serif" font-size="10" font-weight="bold" fill="#2E7D32">HALAL</text><text x="50" y="52" text-anchor="middle" font-family="Poppins,sans-serif" font-size="7" fill="#2E7D32">CERTIFIED</text><path d="M35 62 L50 72 L65 62" fill="none" stroke="#2E7D32" stroke-width="1.5"/><text x="50" y="82" text-anchor="middle" font-family="Poppins,sans-serif" font-size="6" fill="#2E7D32">MUI</text></svg></div>
+                            <h3 class="font-heading text-2xl font-bold text-textmain mb-3">Sertifikasi Halal MUI</h3>
+                            <p class="font-body text-text-light text-base leading-relaxed">Bluder Kresna telah mendapatkan sertifikasi halal resmi dari Majelis Ulama Indonesia (MUI), menjamin kehalalan dan keamanan setiap produk yang kami hasilkan.</p>
+                        </div>
+                        <div class="flex justify-center"><a href="ss.png" class="inline-flex items-center justify-center gap-2 bg-button hover:bg-button-hover text-white font-body font-semibold text-base px-8 py-4 rounded-btn transition-all duration-300 shadow-lg hover:scale-105"><i data-lucide="file-text" class="w-5 h-5"></i> Lihat Selengkapnya</a></div>
+                    </div>
+                </div>
+                <div class="animate-on-scroll from-right">
+                    <div class="bg-white rounded-[24px] overflow-hidden shadow-xl">
+                        <div class="map-wrapper"><iframe id="gmapsFrame" src="https://www.google.com/maps?q=Bluder+Kresna+Pringgondani+Taman+Madiun&z=16&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Lokasi Bluder Kresna"></iframe><a href="https://www.google.com/maps/search/?api=1&query=Bluder+Kresna+Pringgondani+No.68+Taman+Kec+Taman+Kota+Madiun+Jawa+Timur+63131" target="_blank" rel="noopener noreferrer" class="map-overlay-btn"><i data-lucide="external-link" class="w-4 h-4"></i> Buka di Google Maps</a></div>
+                        <div class="p-6 md:p-8">
+                            <div class="flex items-start gap-3 mb-4"><div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="map-pin" class="w-5 h-5 text-accent"></i></div><div><h4 class="font-heading font-bold text-textmain text-sm mb-1">Alamat</h4><p class="font-body text-text-light text-sm leading-relaxed">Pringgondani No.68, Taman, Kec. Taman, Kota Madiun, Jawa Timur 63131</p></div></div>
+                            <div class="flex items-start gap-3 mb-4"><div class="w-10 h-10 rounded-full bg-button/10 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="clock" class="w-5 h-5 text-button"></i></div><div><h4 class="font-heading font-bold text-textmain text-sm mb-1">Jam Operasional</h4><p class="font-body text-text-light text-sm">Setiap hari: 07.00 – 15.00 WIB</p></div></div>
+                            <div class="flex items-start gap-3 mb-6"><div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="phone" class="w-5 h-5 text-primary"></i></div><div><h4 class="font-heading font-bold text-textmain text-sm mb-1">Telepon</h4><a href="https://wa.me/6285104777800?text=Halo,%20saya%20ingin%20memesan%20Bluder%20Kresna" class="font-body text-accent text-sm hover:text-accent-dark transition-colors font-medium">+62 851-0477-7800</a></div></div>
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <a href="https://www.google.com/maps/dir/?api=1&destination=Bluder+Kresna+Pringgondani+No.68+Taman+Madiun" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-button hover:bg-button-hover text-white font-body font-semibold text-sm px-6 py-3.5 rounded-btn transition-all duration-300 shadow-lg hover:scale-[1.02]"><i data-lucide="navigation" class="w-5 h-5"></i> Dapatkan Arah</a>
+                                <a href="https://maps.app.goo.gl/gTXJXqbZK6oAq1VK9Jl" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white font-body font-semibold text-sm px-6 py-3.5 rounded-btn transition-all duration-300 shadow-lg hover:scale-[1.02]"><i data-lucide="map" class="w-5 h-5"></i> Lihat Lokasi</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONI -->
+    <section id="testimoni" class="section-spacing relative" style="background:linear-gradient(180deg,#FFFFFF 0%,#F5ECD9 100%);">
+        <div class="max-w-[1440px] mx-auto px-6 md:px-10">
+            <div class="text-center mb-16 animate-on-scroll"><div class="batik-divider mb-4"><div class="line"></div><div class="diamond"></div><div class="line"></div></div><h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-textmain mb-4">Testimoni <span class="text-accent">Pelanggan</span></h2></div>
+            <div class="testimonial-scroll flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory px-2">
+                <div class="snap-center shrink-0 w-[340px] md:w-[380px] bg-white rounded-[20px] p-6 shadow-lg border border-secondary/50"><div class="flex items-center gap-1 mb-4"><span class="font-body text-xs text-text-muted bg-secondary/50 px-2 py-0.5 rounded-full">Google Review</span></div><div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center"><span class="font-heading font-bold text-accent text-sm">SR</span></div><div><div class="font-body font-semibold text-textmain text-sm">Siti Rahayu</div><div class="flex gap-0.5"><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i></div></div></div><p class="font-body text-text-light text-sm leading-relaxed">"Bluder Kresna memang yang terbaik! Teksturnya lembut banget dan rasanya enak. Selalu jadi oleh-oleh wajib kalau ke Madiun."</p></div>
+                <div class="snap-center shrink-0 w-[340px] md:w-[380px] bg-white rounded-[20px] p-6 shadow-lg border border-secondary/50"><div class="flex items-center gap-1 mb-4"><span class="font-body text-xs text-text-muted bg-secondary/50 px-2 py-0.5 rounded-full">Google Review</span></div><div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center"><span class="font-heading font-bold text-primary text-sm">BS</span></div><div><div class="font-body font-semibold text-textmain text-sm">Budi Santoso</div><div class="flex gap-0.5"><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i></div></div></div><p class="font-body text-text-light text-sm leading-relaxed">"Sudah langganan bertahun-tahun, kualitasnya tidak pernah mengecewakan. Varian kismis favorit keluarga saya. Recommended!"</p></div>
+                <div class="snap-center shrink-0 w-[340px] md:w-[380px] bg-white rounded-[20px] p-6 shadow-lg border border-secondary/50"><div class="flex items-center gap-1 mb-4"><span class="font-body text-xs text-text-muted bg-secondary/50 px-2 py-0.5 rounded-full">Google Review</span></div><div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-full bg-button/20 flex items-center justify-center"><span class="font-heading font-bold text-button text-sm">DL</span></div><div><div class="font-body font-semibold text-textmain text-sm">Dewi Lestari</div><div class="flex gap-0.5"><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-3.5 h-3.5 text-gray-300"></i></div></div></div><p class="font-body text-text-light text-sm leading-relaxed">"Packaging-nya rapi dan premium, cocok buat hadiah. Varian keju dan coklat juga enak banget. Pasti order lagi!"</p></div>
+                <div class="snap-center shrink-0 w-[340px] md:w-[380px] bg-white rounded-[20px] p-6 shadow-lg border border-secondary/50"><div class="flex items-center gap-1 mb-4"><span class="font-body text-xs text-text-muted bg-secondary/50 px-2 py-0.5 rounded-full">Google Review</span></div><div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-full bg-accent-dark/20 flex items-center justify-center"><span class="font-heading font-bold text-accent-dark text-sm">AF</span></div><div><div class="font-body font-semibold text-textmain text-sm">Ahmad Fauzi</div><div class="flex gap-0.5"><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i></div></div></div><p class="font-body text-text-light text-sm leading-relaxed">"Bluder Kresna itu legendaris! Dari dulu sampai sekarang rasanya konsisten. Original tetap yang paling top."</p></div>
+                <div class="snap-center shrink-0 w-[340px] md:w-[380px] bg-white rounded-[20px] p-6 shadow-lg border border-secondary/50"><div class="flex items-center gap-1 mb-4"><span class="font-body text-xs text-text-muted bg-secondary/50 px-2 py-0.5 rounded-full">Google Review</span></div><div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-full bg-secondary-dark/40 flex items-center justify-center"><span class="font-heading font-bold text-primary text-sm">RW</span></div><div><div class="font-body font-semibold text-textmain text-sm">Rina Wulandari</div><div class="flex gap-0.5"><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i></div></div></div><p class="font-body text-text-light text-sm leading-relaxed">"Tempatnya nyaman, pelayanannya ramah. Bluder-nya masih hangat pas saya beli. Pengalaman belanja yang menyenangkan!"</p></div>
+            </div>
+            <div class="flex items-center justify-center gap-2 mt-6 text-text-muted"><i data-lucide="move-horizontal" class="w-4 h-4"></i><span class="font-body text-sm">Geser untuk melihat lebih banyak</span></div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="relative" style="background:linear-gradient(135deg,#3D2211 0%,#2A1809 50%,#1A0F06 100%);">
+        <div class="h-2 w-full" style="background:repeating-linear-gradient(90deg,#E67E22 0px,#E67E22 20px,transparent 20px,transparent 30px,#E8D3B3 30px,#E8D3B3 50px,transparent 50px,transparent 60px);"></div>
+        <div class="max-w-[1440px] mx-auto px-6 md:px-10 py-16">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+                <!-- Tentang -->
+                <div>
+                    <div class="flex items-center gap-3 mb-5"><div class="w-11 h-11 rounded-full overflow-hidden border-2 border-white/20 bg-white"><img src="https://z-cdn-media.chatglm.cn/files/1c161d46-fefb-445e-b572-5cd5bd80093e.jpeg?auth_key=1875381293-985f2f16d1764cdda90b279375f18a84-0-c1256ace1ee5f77b703546d57efc9e28" alt="Logo" class="w-full h-full object-cover" style="mix-blend-mode:multiply;"></div><span class="font-heading text-white font-bold text-lg">Bluder Kresna</span></div>
+                    <p class="font-body text-secondary/70 text-sm leading-relaxed mb-5">Produsen bluder khas Madiun yang telah dipercaya sejak lama. Menghadirkan cita rasa tradisional dengan kualitas modern.</p>
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <span class="inline-flex items-center gap-1.5 bg-button/20 text-green-300 font-body text-xs px-3 py-1.5 rounded-full"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Halal MUI</span>
+                        <span class="inline-flex items-center gap-1.5 bg-accent/20 text-orange-300 font-body text-xs px-3 py-1.5 rounded-full"><i data-lucide="award" class="w-3.5 h-3.5"></i> Premium</span>
+                    </div>
+                </div>
+                <!-- Bantuan -->
+                <div>
+                    <h4 class="font-heading text-lg font-bold text-white mb-5">Bantuan</h4>
+                    <ul class="space-y-3">
+                        <li><a href="javascript:void(0)" onclick="openInfoPage('cara-pemesanan')" class="font-body text-secondary/70 text-sm hover:text-accent transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>Cara Pemesanan</a></li>
+                        <li><a href="javascript:void(0)" onclick="openInfoPage('pengiriman')" class="font-body text-secondary/70 text-sm hover:text-accent transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>Pengiriman</a></li>
+                        <li><a href="javascript:void(0)" onclick="openInfoPage('faq')" class="font-body text-secondary/70 text-sm hover:text-accent transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>FAQ</a></li>
+                        <li><a href="javascript:void(0)" onclick="openInfoPage('syarat')" class="font-body text-secondary/70 text-sm hover:text-accent transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>Syarat & Ketentuan</a></li>
+                    </ul>
+                </div>
+                <!-- Kontak -->
+                 <div>
+                    <h4 class="font-heading text-lg font-bold text-white mb-5">Kontak</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-accent shrink-0 mt-1"></i><span class="font-body text-secondary/70 text-sm leading-relaxed">Pringgondani No.68, Taman, Kota Madiun, Jawa Timur 63131</span></li>
+                        <li class="flex items-center gap-3"><i data-lucide="phone" class="w-4 h-4 text-accent shrink-0"></i><a href="https://wa.me/6285104777800?text=Halo,%20saya%20ingin%20memesan%20Bluder%20Kresna" class="font-body text-secondary/70 text-sm hover:text-accent transition-colors">+62 851-0477-7800</a></li>
+                        <li class="flex items-center gap-3"><i data-lucide="mail" class="w-4 h-4 text-accent shrink-0"></i><a href="mailto:info@bluderkresna.com" class="font-body text-secondary/70 text-sm hover:text-accent transition-colors">info@bluderkresna.com</a></li>
+                        <li class="flex items-center gap-3"><i data-lucide="clock" class="w-4 h-4 text-accent shrink-0"></i><span class="font-body text-secondary/70 text-sm">Setiap hari, 07.00 - 15.00 WIB</span></li>
+                    </ul>
+                </div>
+                <!-- Layanan Konsumen -->
+                <div>
+                    <h4 class="font-heading text-lg font-bold text-white mb-5">Layanan Konsumen</h4>
+                    <ul class="space-y-3">
+                        <li><a href="https://wa.me/6285104777800?text=Halo,%20saya%20ingin%20bertanya%20tentang%20Bluder%20Kresna" target="_blank" rel="noopener noreferrer" class="font-body text-secondary/70 text-sm hover:text-accent transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>Hubungi Kami</a></li>
+                        <li><a href="https://wa.me/6285104777800?text=Halo,%20saya%20ingin%20memesan%20Bluder%20Kresna" target="_blank" rel="noopener noreferrer" class="font-body text-secondary/70 text-sm hover:text-accent transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>Pesan via WhatsApp</a></li>
+                        <li><a href="https://wa.me/6285104777800?text=Halo,%20saya%20ingin%20menyampaikan%20komplain%20/%20saran%20tentang%20Bluder%20Kresna" target="_blank" rel="noopener noreferrer" class="font-body text-secondary/70 text-sm hover:text-accent transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>Komplain & Saran</a></li>
+                    </ul>
+                    <div class="mt-6">
+                        <h5 class="font-body text-secondary/50 text-xs uppercase tracking-wider mb-3">Ikuti Kami</h5>
+                        <div class="flex items-center gap-3">
+                            <a href="https://www.instagram.com/bluderkresnamadiun?igsh=MWtlMG9iODdzeHJsdA==" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/10 hover:bg-accent flex items-center justify-center transition-all duration-300 hover:scale-110" aria-label="Instagram"><i data-lucide="instagram" class="w-4 h-4 text-white"></i></a>
+                            <a href="https://www.facebook.com/share/1E2VwS9DeH/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/10 hover:bg-accent flex items-center justify-center transition-all duration-300 hover:scale-110" aria-label="Facebook"><i data-lucide="facebook" class="w-4 h-4 text-white"></i></a>
+                            <a href="https://wa.me/6285104777800?text=Halo,%20saya%20ingin%20memesan%20Bluder%20Kresna" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/10 hover:bg-green-600 flex items-center justify-center transition-all duration-300 hover:scale-110" aria-label="WhatsApp"><i data-lucide="message-circle" class="w-4 h-4 text-white"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 mt-12 pt-8">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <p class="font-body text-secondary/50 text-sm text-center md:text-left">© 2025 Bluder Kresna. All rights reserved. Dibuat dengan ❤️ di Madiun.</p>
+                    <div class="secure-badge inline-flex items-center gap-2 bg-button/20 border border-green-500/30 text-green-300 font-body text-xs px-4 py-2 rounded-full"><i data-lucide="lock" class="w-3.5 h-3.5"></i> Website Aman (HTTPS)</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WA -->
+    <a href="https://wa.me/6285104777800?text=Halo,%20saya%20ingin%20memesan%20Bluder%20Kresna" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 hover:bg-green-600 rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110 group" aria-label="WhatsApp"><i data-lucide="message-circle" class="w-7 h-7 text-white"></i><span class="absolute right-full mr-3 bg-white text-textmain font-body text-sm font-medium px-4 py-2 rounded-btn shadow-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Chat via WhatsApp</span><span class="absolute inset-0 rounded-full bg-green-400 animate-ping opacity-30"></span></a>
+    <button id="backToTop" class="fixed bottom-6 left-6 z-50 w-12 h-12 bg-primary hover:bg-primary-dark rounded-full flex items-center justify-center shadow-xl transition-all duration-300 hover:scale-110 opacity-0 pointer-events-none" aria-label="Kembali ke atas"><i data-lucide="chevron-up" class="w-5 h-5 text-white"></i></button>
+
+    <script>
+    lucide.createIcons();
+
+    // ==================== INFO PAGES ====================
+    const infoPages={
+        'cara-pemesanan':{title:'Cara Pemesanan',icon:'shopping-bag',sections:[{heading:'Pesan Melalui Website',content:`<div class="space-y-4"><div class="flex items-start gap-4"><div class="w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center shrink-0 font-heading font-bold text-sm">1</div><div><h4 class="font-heading font-bold text-textmain text-base mb-1">Pilih Varian</h4><p class="font-body text-text-light text-sm leading-relaxed">Kunjungi halaman <strong>Produk</strong> lalu pilih varian bluder yang Anda inginkan: Original, Kismis, Keju, atau Coklat.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center shrink-0 font-heading font-bold text-sm">2</div><div><h4 class="font-heading font-bold text-textmain text-base mb-1">Masukkan ke Keranjang</h4><p class="font-body text-text-light text-sm leading-relaxed">Klik tombol <strong>"Pesan"</strong> pada varian yang dipilih. Atur jumlah pesanan dengan tombol +/− di keranjang.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center shrink-0 font-heading font-bold text-sm">3</div><div><h4 class="font-heading font-bold text-textmain text-base mb-1">Checkout via WhatsApp</h4><p class="font-body text-text-light text-sm leading-relaxed">Klik <strong>"Pesan via WhatsApp"</strong> di keranjang. Pesanan otomatis terkirim dalam format rapi ke nomor kami.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center shrink-0 font-heading font-bold text-sm">4</div><div><h4 class="font-heading font-bold text-textmain text-base mb-1">Konfirmasi & Bayar</h4><p class="font-body text-text-light text-sm leading-relaxed">Tim kami akan membalas pesan Anda, mengkonfirmasi ketersediaan stok, dan memberikan detail pembayaran.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 rounded-full bg-button text-white flex items-center justify-center shrink-0 font-heading font-bold text-sm">5</div><div><h4 class="font-heading font-bold text-textmain text-base mb-1">Pesanan Diproses</h4><p class="font-body text-text-light text-sm leading-relaxed">Setelah pembayaran dikonfirmasi, pesanan Anda akan diproses dan dikirim sesuai jadwal pengiriman.</p></div></div></div>`},{heading:'Pesan Langsung ke Toko',content:`<p class="font-body text-text-light text-sm leading-relaxed mb-3">Anda juga bisa datang langsung ke toko kami di <strong>Pringgondani No.68, Taman, Kota Madiun</strong> pada jam operasional <strong>07.00 – 15.00 WIB</strong> setiap hari.</p><p class="font-body text-text-light text-sm leading-relaxed">Untuk pemesanan dalam jumlah besar (di atas 50 pcs), kami sarankan untuk pre-order minimal <strong>1 hari sebelumnya</strong> melalui WhatsApp.</p>`},{heading:'Metode Pembayaran',content:`<div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div class="flex items-center gap-3 p-3 rounded-xl bg-secondary-light/50"><i data-lucide="building-2" class="w-5 h-5 text-primary shrink-0"></i><span class="font-body text-text-light text-sm">Transfer Bank (BCA, BRI, Mandiri)</span></div><div class="flex items-center gap-3 p-3 rounded-xl bg-secondary-light/50"><i data-lucide="smartphone" class="w-5 h-5 text-button shrink-0"></i><span class="font-body text-text-light text-sm">GoPay / OVO / DANA / ShopeePay</span></div><div class="flex items-center gap-3 p-3 rounded-xl bg-secondary-light/50"><i data-lucide="wallet" class="w-5 h-5 text-accent shrink-0"></i><span class="font-body text-text-light text-sm">QRIS (Semua Aplikasi)</span></div><div class="flex items-center gap-3 p-3 rounded-xl bg-secondary-light/50"><i data-lucide="banknote" class="w-5 h-5 text-button shrink-0"></i><span class="font-body text-text-light text-sm">Cash (di tempat)</span></div></div>`}]},
+        'pengiriman':{title:'Pengiriman',icon:'truck',sections:[{heading:'Area Pengiriman',content:`<div class="space-y-3"><div class="p-4 rounded-xl border border-button/30 bg-button/5"><div class="flex items-center gap-2 mb-2"><i data-lucide="map-pin" class="w-4 h-4 text-button"></i><h4 class="font-heading font-bold text-textmain text-sm">Kota Madiun</h4><span class="bg-button text-white text-[10px] font-bold px-2 py-0.5 rounded-full">FREE</span></div><p class="font-body text-text-light text-sm">Gratis ongkir untuk area dalam Kota Madiun. Estimasi tiba 1–2 jam.</p></div><div class="p-4 rounded-xl border border-accent/30 bg-accent/5"><div class="flex items-center gap-2 mb-2"><i data-lucide="map-pin" class="w-4 h-4 text-accent"></i><h4 class="font-heading font-bold text-textmain text-sm">Jawa Timur (Luar Madiun)</h4><span class="bg-accent text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Rp15.000–25.000</span></div><p class="font-body text-text-light text-sm">Surabaya, Malang, Kediri, Nganjuk, Magetan, Ponorogo, dll. Estimasi 1–2 hari.</p></div><div class="p-4 rounded-xl border border-primary/20 bg-primary/5"><div class="flex items-center gap-2 mb-2"><i data-lucide="map-pin" class="w-4 h-4 text-primary"></i><h4 class="font-heading font-bold text-textmain text-sm">Luar Jawa Timur</h4><span class="bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Rp30.000–55.000</span></div><p class="font-body text-text-light text-sm">Jakarta, Bandung, Semarang, Bali, Kalimantan, dll. Via ekspedisi. Estimasi 2–4 hari.</p></div></div>`},{heading:'Jasa Pengiriman',content:`<div class="grid grid-cols-2 sm:grid-cols-4 gap-3"><div class="text-center p-3 rounded-xl bg-secondary-light/50"><div class="font-heading font-bold text-textmain text-sm mb-1">JNE</div><p class="font-body text-text-muted text-xs">Reg & YES</p></div><div class="text-center p-3 rounded-xl bg-secondary-light/50"><div class="font-heading font-bold text-textmain text-sm mb-1">J&T Express</div><p class="font-body text-text-muted text-xs">EZ & Express</p></div><div class="text-center p-3 rounded-xl bg-secondary-light/50"><div class="font-heading font-bold text-textmain text-sm mb-1">SiCepat</div><p class="font-body text-text-muted text-xs">Reg & Best</p></div><div class="text-center p-3 rounded-xl bg-secondary-light/50"><div class="font-heading font-bold text-textmain text-sm mb-1">Antar Sendiri</div><p class="font-body text-text-muted text-xs">Kota Madiun</p></div></div>`},{heading:'Packing',content:`<p class="font-body text-text-light text-sm leading-relaxed mb-3">Semua pesanan dikemas menggunakan <strong>box khas Bluder Kresna</strong> yang aman dan menarik, cocok untuk oleh-oleh. Tersedia pula tambahan <strong>plastik vacuum seal</strong> untuk menjaga kesegaran selama pengiriman jarak jauh (opsional, +Rp3.000).</p><div class="flex items-center gap-2 p-3 rounded-xl bg-accent/10"><i data-lucide="info" class="w-4 h-4 text-accent shrink-0"></i><p class="font-body text-text-light text-sm"><strong>Tips:</strong> Untuk pengiriman luar kota, kami sarankan memilih varian yang tahan lama seperti Original atau Kismis.</p></div>`}]},
+        'faq':{title:'FAQ (Pertanyaan Umum)',icon:'help-circle',sections:[{heading:'',content:`<div class="space-y-3"><div class="faq-item"><div class="faq-q flex items-center justify-between p-4 sm:p-5" onclick="toggleFaq(this)"><span class="font-heading font-bold text-textmain text-sm sm:text-base pr-4">Apa itu Bluder?</span><i data-lucide="chevron-down" class="w-5 h-5 text-accent shrink-0 faq-chevron"></i></div><div class="faq-a px-4 sm:px-5"><p class="font-body text-text-light text-sm leading-relaxed pb-4 sm:pb-5">Bluder adalah roti khas Madiun yang terbuat dari adonan telur, gula, dan mentega dengan tekstur lembut berlubang-lubang kecil. Berbeda dengan bolu, bluder memiliki cita rasa yang lebih gurih dan tekstur yang unik.</p></div></div><div class="faq-item"><div class="faq-q flex items-center justify-between p-4 sm:p-5" onclick="toggleFaq(this)"><span class="font-heading font-bold text-textmain text-sm sm:text-base pr-4">Berapa lama bluder bisa bertahan?</span><i data-lucide="chevron-down" class="w-5 h-5 text-accent shrink-0 faq-chevron"></i></div><div class="faq-a px-4 sm:px-5"><p class="font-body text-text-light text-sm leading-relaxed pb-4 sm:pb-5">Tanpa vacuum seal, bluder bertahan <strong>2–3 hari</strong> pada suhu ruang. Dengan vacuum seal dan disimpan di kulkas, bisa bertahan hingga <strong>5–7 hari</strong>.</p></div></div><div class="faq-item"><div class="faq-q flex items-center justify-between p-4 sm:p-5" onclick="toggleFaq(this)"><span class="font-heading font-bold text-textmain text-sm sm:text-base pr-4">Apakah bisa pesan untuk acara / hampers?</span><i data-lucide="chevron-down" class="w-5 h-5 text-accent shrink-0 faq-chevron"></i></div><div class="faq-a px-4 sm:px-5"><p class="font-body text-text-light text-sm leading-relaxed pb-4 sm:pb-5">Tentu! Kami menerima pesanan untuk <strong>arisan, seminar, pernikahan, lebaran, dan acara lainnya</strong>. Pre-order minimal 2 hari sebelumnya untuk jumlah di atas 50 pcs.</p></div></div><div class="faq-item"><div class="faq-q flex items-center justify-between p-4 sm:p-5" onclick="toggleFaq(this)"><span class="font-heading font-bold text-textmain text-sm sm:text-base pr-4">Apakah Bluder Kresna benar-benar halal?</span><i data-lucide="chevron-down" class="w-5 h-5 text-accent shrink-0 faq-chevron"></i></div><div class="faq-a px-4 sm:px-5"><p class="font-body text-text-light text-sm leading-relaxed pb-4 sm:pb-5">Ya, semua produk Bluder Kresna telah tersertifikasi <strong>Halal dari MUI</strong>. Kami menggunakan bahan-bahan yang terjamin kehalalannya.</p></div></div><div class="faq-item"><div class="faq-q flex items-center justify-between p-4 sm:p-5" onclick="toggleFaq(this)"><span class="font-heading font-bold text-textmain text-sm sm:text-base pr-4">Minimum order berapa?</span><i data-lucide="chevron-down" class="w-5 h-5 text-accent shrink-0 faq-chevron"></i></div><div class="faq-a px-4 sm:px-5"><p class="font-body text-text-light text-sm leading-relaxed pb-4 sm:pb-5">Tidak ada minimum order untuk pembelian satuan. Namun untuk <strong>pengiriman luar kota</strong>, minimum order adalah <strong>6 pcs</strong> (1 box).</p></div></div><div class="faq-item"><div class="faq-q flex items-center justify-between p-4 sm:p-5" onclick="toggleFaq(this)"><span class="font-heading font-bold text-textmain text-sm sm:text-base pr-4">Bagaimana jika pesanan saya salah?</span><i data-lucide="chevron-down" class="w-5 h-5 text-accent shrink-0 faq-chevron"></i></div><div class="faq-a px-4 sm:px-5"><p class="font-body text-text-light text-sm leading-relaxed pb-4 sm:pb-5">Segera hubungi kami via WhatsApp <strong>sebelum pesanan dikirim</strong>. Jika pesanan sudah dalam perjalanan, silakan sampaikan keluhan dan kami akan carikan solusi terbaik.</p></div></div></div>`}]},
+        'syarat':{title:'Syarat & Ketentuan',icon:'file-text',sections:[{heading:'1. Ketentuan Umum',content:`<p class="font-body text-text-light text-sm leading-relaxed">Dengan mengakses dan menggunakan website Bluder Kresna, Anda menyetujui seluruh syarat dan ketentuan berikut. Website ini dikelola oleh Bluder Kresna yang beralamat di Pringgondani No.68, Taman, Kota Madiun, Jawa Timur 63131.</p>`},{heading:'2. Pemesanan',content:`<ul class="space-y-2"><li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-button shrink-0 mt-0.5"></i><span class="font-body text-text-light text-sm">Pemesanan dianggap sah setelah mendapat konfirmasi dari tim Bluder Kresna melalui WhatsApp.</span></li><li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-button shrink-0 mt-0.5"></i><span class="font-body text-text-light text-sm">Harga yang tertera dapat berubah sewaktu-waktu tanpa pemberitahuan sebelumnya.</span></li><li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-button shrink-0 mt-0.5"></i><span class="font-body text-text-light text-sm">Pre-order untuk jumlah besar minimal 2 hari sebelumnya terhitung sejak konfirmasi pembayaran.</span></li><li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-button shrink-0 mt-0.5"></i><span class="font-body text-text-light text-sm">Bluder Kresna berhak menolak pesanan jika stok tidak tersedia atau ada alasan teknis lainnya.</span></li></ul>`},{heading:'3. Pembayaran',content:`<ul class="space-y-2"><li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-button shrink-0 mt-0.5"></i><span class="font-body text-text-light text-sm">Pembayaran harus dilakukan maksimal <strong>2 jam</strong> setelah konfirmasi pesanan.</span></li><li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-button shrink-0 mt-0.5"></i><span class="font-body text-text-light text-sm">Jika pembayaran tidak dilakukan dalam batas waktu, pesanan akan otomatis dibatalkan.</span></li><li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-button shrink-0 mt-0.5"></i><span class="font-body text-text-light text-sm">Bukti pembayaran wajib dikirim melalui WhatsApp untuk verifikasi.</span></li></ul>`},{heading:'4. Pengiriman',content:`<ul class="space-y-2"><li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-button shrink-0 mt-0.5"></i><span class="font-body text-text-light text-sm">Waktu pengiriman untuk area Kota Madiun adalah <strong>07.00 – 14.00 WIB</strong>.</span></li><li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-button shrink-0 mt-0.5"></i><span class="font-body text-text-light text-sm">Risiko kerusakan selama pengiriman oleh pihak ekspedisi menjadi tanggung jawab pembeli.</span></li><li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-button shrink-0 mt-0.5"></i><span class="font-body text-text-light text-sm">Gratis ongkir hanya berlaku untuk area dalam Kota Madiun dengan ketentuan minimum order yang berlaku.</span></li></ul>`},{heading:'5. Privasi Data',content:`<p class="font-body text-text-light text-sm leading-relaxed">Data pribadi yang Anda berikan (nama, nomor telepon, alamat) hanya akan digunakan untuk keperluan pemesanan dan pengiriman. Kami tidak akan membagikan data Anda kepada pihak ketiga tanpa persetujuan Anda, kecuali diwajibkan oleh hukum yang berlaku.</p>`},{heading:'6. Perubahan Syarat & Ketentuan',content:`<p class="font-body text-text-light text-sm leading-relaxed">Bluder Kresna berhak mengubah syarat dan ketentuan ini kapan saja tanpa pemberitahuan sebelumnya. Perubahan akan berlaku sejak dipublikasikan di website ini.</p>`}]}
+    };
+
+    function openInfoPage(p){const pg=infoPages[p];if(!pg)return;const c=document.getElementById('infoPageContent');let h=`<div class="sticky top-0 z-10 bg-white/90 backdrop-blur-md border-b border-secondary/30"><div class="max-w-[900px] mx-auto px-6 py-4 flex items-center justify-between"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center"><i data-lucide="${pg.icon}" class="w-5 h-5 text-accent"></i></div><h2 class="font-heading text-xl md:text-2xl font-bold text-textmain">${pg.title}</h2></div><button onclick="closeInfoPage()" class="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center transition-colors" aria-label="Tutup"><i data-lucide="x" class="w-5 h-5 text-text-light"></i></button></div></div><div class="max-w-[900px] mx-auto px-6 py-8 md:py-12">`;pg.sections.forEach(s=>{h+=`<div class="page-section pb-8 mb-8">`;if(s.heading)h+=`<h3 class="font-heading text-lg md:text-xl font-bold text-textmain mb-4">${s.heading}</h3>`;h+=s.content;h+=`</div>`;});h+=`<div class="pt-6 border-t border-secondary"><a href="javascript:void(0)" onclick="closeInfoPage()" class="inline-flex items-center gap-2 text-accent hover:text-accent-dark font-body font-semibold text-sm transition-colors"><i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke Halaman Utama</a></div></div>`;c.innerHTML=h;document.getElementById('infoPageOverlay').classList.add('open');document.getElementById('infoPage').classList.add('open');document.getElementById('infoPage').scrollTop=0;document.body.style.overflow='hidden';lucide.createIcons();}
+    function closeInfoPage(){document.getElementById('infoPageOverlay').classList.remove('open');document.getElementById('infoPage').classList.remove('open');document.body.style.overflow='';}
+    function toggleFaq(el){const i=el.closest('.faq-item'),w=i.classList.contains('active');document.querySelectorAll('.faq-item.active').forEach(x=>x.classList.remove('active'));if(!w)i.classList.add('active');}
+
+    // ==================== CART ====================
+    let cart=[];
+    const products={'Original':{price:9000,img:'https://z-cdn-media.chatglm.cn/files/a917cbbd-4c60-4b6a-9db9-636aa4a8f6c1.jpeg?auth_key=1875381293-6cbb697fe2434d7d94e7348aff9e5cd7-0-09c7a60ac95802ecb27f52785f33624e'},'Kismis':{price:9000,img:'https://z-cdn-media.chatglm.cn/files/8a3cea49-84dc-43fe-b283-d5bb9722462e.jpeg?auth_key=1875381293-ff246f078d964959bb49785380f03f5b-0-be41eaa976ed4aeb5e533799d98b0bc8'},'Keju':{price:9000,img:'https://z-cdn-media.chatglm.cn/files/76bdeb19-ebe0-4e1b-a975-0c131c633bd6.jpeg?auth_key=1875381293-025493ef6ffe4fa2ad47773729f1ed37-0-a1a3e1d1ee3550e26fd1cb3b8e185c3d'},'Coklat':{price:9000,img:'https://z-cdn-media.chatglm.cn/files/2de22072-2152-4086-b5ab-99908433223d.jpeg?auth_key=1875381293-f2a365d9a1a549388ed6491180f00956-0-7fa3803fa4be6bff8f79e4fd58ea6ebe'}};
+    function addToCart(n,p,b){const e=cart.find(i=>i.name===n);if(e)e.qty++;else cart.push({name:n,price:p,qty:1,img:products[n].img});const c=document.getElementById('cartBtn');c.classList.remove('cart-bounce');void c.offsetWidth;c.classList.add('cart-bounce');const o=b.innerHTML;b.innerHTML='<i data-lucide="check" class="w-4 h-4"></i> Ditambahkan';b.classList.remove('bg-button');b.classList.add('bg-button-light');lucide.createIcons();setTimeout(()=>{b.innerHTML=o;b.classList.remove('bg-button-light');b.classList.add('bg-button');lucide.createIcons();},1200);showToast(`${n} ditambahkan ke keranjang!`);updateCartUI();if(window.innerWidth<768)setTimeout(()=>openCart(),400);}
+    function removeFromCart(n){cart=cart.filter(i=>i.name!==n);updateCartUI();renderCartItems();}
+    function changeQty(n,d){const i=cart.find(x=>x.name===n);if(!i)return;i.qty+=d;if(i.qty<=0){removeFromCart(n);return;}updateCartUI();renderCartItems();}
+    function clearCart(){if(!cart.length)return;cart=[];updateCartUI();renderCartItems();showToast('Keranjang dikosongkan');}
+    function updateCartUI(){const c=document.getElementById('cartCount'),t=cart.reduce((s,i)=>s+i.qty,0);if(t>0){c.textContent=t;c.classList.remove('hidden');}else c.classList.add('hidden');document.getElementById('cartItemCount').textContent=`${t} item`;const s=cart.reduce((a,i)=>a+i.price*i.qty,0);document.getElementById('cartSubtotal').textContent=fR(s);document.getElementById('cartTotal').textContent=fR(s);const e=document.getElementById('cartEmpty'),l=document.getElementById('cartItemsList'),f=document.getElementById('cartFooter');if(cart.length>0){e.classList.add('hidden');l.classList.remove('hidden');f.classList.remove('hidden');}else{e.classList.remove('hidden');l.classList.add('hidden');f.classList.add('hidden');}}
+    function renderCartItems(){const e=document.getElementById('cartItemsList');e.innerHTML='';cart.forEach((i,idx)=>{const d=document.createElement('div');d.className='cart-item-enter flex gap-3 sm:gap-4 p-3 rounded-2xl bg-gray-50 hover:bg-secondary-light/50 transition-colors';d.style.animationDelay=`${idx*.05}s`;d.innerHTML=`<img src="${i.img}" alt="${i.name}" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover shrink-0 shadow-sm"><div class="flex-1 min-w-0"><div class="flex items-start justify-between gap-2"><h4 class="font-heading font-bold text-textmain text-sm sm:text-base truncate">${i.name}</h4><button onclick="removeFromCart('${i.name}')" class="shrink-0 w-7 h-7 rounded-full hover:bg-red-50 flex items-center justify-center transition-colors group" aria-label="Hapus"><i data-lucide="x" class="w-3.5 h-3.5 text-text-muted group-hover:text-red-500"></i></button></div><p class="font-body text-accent font-semibold text-sm mt-0.5">${fR(i.price)}</p><div class="flex items-center justify-between mt-2"><div class="flex items-center gap-1.5"><button onclick="changeQty('${i.name}',-1)" class="qty-btn bg-gray-200 hover:bg-gray-300 text-textmain">−</button><span class="font-body font-semibold text-textmain text-sm w-7 text-center">${i.qty}</span><button onclick="changeQty('${i.name}',1)" class="qty-btn bg-button hover:bg-button-hover text-white">+</button></div><span class="font-heading font-bold text-textmain text-sm">${fR(i.price*i.qty)}</span></div></div>`;e.appendChild(d)});lucide.createIcons();}
+    function openCart(){document.getElementById('cartOverlay').classList.add('open');document.getElementById('cartDrawer').classList.add('open');document.body.style.overflow='hidden';renderCartItems();}
+    function closeCart(){document.getElementById('cartOverlay').classList.remove('open');document.getElementById('cartDrawer').classList.remove('open');document.body.style.overflow='';hideOrderForm();}
+
+    // ==================== ORDER FORM ====================
+    var selectedPayment = '';
+    var selectedSubPayment = '';
+
+    function selectMainPayment(label, type) {
+        // Reset
+        document.querySelectorAll('.payment-opt').forEach(el => el.classList.remove('selected'));
+        label.classList.add('selected');
+        // Hide all sub panels
+        document.getElementById('subBank').classList.remove('show');
+        document.getElementById('subEwallet').classList.remove('show');
+        // Reset sub selections
+        document.querySelectorAll('.sub-opt').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('input[name="subpayment"]').forEach(el => el.checked = false);
+        selectedSubPayment = '';
+        document.getElementById('errSubPayment').classList.remove('show');
+        document.getElementById('errPayment').classList.remove('show');
+
+        if (type === 'bank') {
+            selectedPayment = '__bank__';
+            document.getElementById('subBank').classList.add('show');
+        } else if (type === 'ewallet') {
+            selectedPayment = '__ewallet__';
+            document.getElementById('subEwallet').classList.add('show');
+        } else if (type === 'qris') {
+            selectedPayment = 'QRIS';
+        } else if (type === 'cod') {
+            selectedPayment = 'Bayar di Tempat (COD)';
+        }
+    }
+
+    function selectSubPayment(el, value) {
+        selectedSubPayment = value;
+        selectedPayment = value;
+        document.querySelectorAll('.sub-opt').forEach(e => e.classList.remove('active'));
+        el.classList.add('active');
+        el.querySelector('input[type="radio"]').checked = true;
+        document.getElementById('errSubPayment').classList.remove('show');
+    }
+
+    function showOrderForm() {
+        if (!cart.length) return;
+        // Render ringkasan pesanan
+        const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+        let html = '<div style="font-family:\'Playfair Display\',serif;font-size:13px;font-weight:700;color:#6B3F1D;margin-bottom:8px">Ringkasan Pesanan</div>';
+        cart.forEach(i => {
+            html += `<div style="display:flex;justify-content:space-between;font-family:'Poppins',sans-serif;font-size:12px;color:#555;margin-bottom:4px"><span>• ${i.name} x${i.qty}</span><span style="font-weight:600;color:#E67E22">${fR(i.price*i.qty)}</span></div>`;
+        });
+        html += `<div style="display:flex;justify-content:space-between;font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:#222;border-top:1px solid #E8D3B3;margin-top:8px;padding-top:8px"><span>Total</span><span style="color:#E67E22">${fR(total)}</span></div>`;
+        document.getElementById('formOrderSummary').innerHTML = html;
+
+        document.getElementById('cartItemsPanel').style.display = 'none';
+        document.getElementById('cartFooter').classList.add('hidden');
+        document.getElementById('orderFormPanel').classList.add('active');
+        document.getElementById('orderFormFooter').classList.remove('hidden');
+        document.getElementById('cartDrawerTitle').textContent = 'Data Pengiriman';
+        document.getElementById('cartItemCount').textContent = 'Isi data diri Anda';
+        lucide.createIcons();
+    }
+
+    function hideOrderForm() {
+        document.getElementById('orderFormPanel').classList.remove('active');
+        document.getElementById('orderFormFooter').classList.add('hidden');
+        document.getElementById('cartItemsPanel').style.display = '';
+        document.getElementById('cartDrawerTitle').textContent = 'Keranjang';
+        const t = cart.reduce((s,i) => s+i.qty, 0);
+        document.getElementById('cartItemCount').textContent = t + ' item';
+        if (cart.length > 0) document.getElementById('cartFooter').classList.remove('hidden');
+        // Reset payment state
+        selectedPayment = ''; selectedSubPayment = '';
+        document.querySelectorAll('.payment-opt').forEach(el => el.classList.remove('selected'));
+        document.getElementById('subBank').classList.remove('show');
+        document.getElementById('subEwallet').classList.remove('show');
+        document.querySelectorAll('.sub-opt').forEach(el => el.classList.remove('active'));
+    }
+
+    function clearFieldError(inputId, errId) {
+        document.getElementById(inputId).classList.remove('error');
+        document.getElementById(errId).classList.remove('show');
+    }
+
+    function submitOrderForm() {
+        var nama = document.getElementById('inputNama').value.trim();
+        var telp = document.getElementById('inputTelp').value.trim();
+        var alamat = document.getElementById('inputAlamat').value.trim();
+        var catatan = document.getElementById('inputCatatan').value.trim();
+        var valid = true;
+
+        if (!nama) {
+            document.getElementById('inputNama').classList.add('error');
+            document.getElementById('errNama').classList.add('show');
+            valid = false;
+        }
+        if (!telp || !/^[0-9+\-\s]{8,15}$/.test(telp)) {
+            document.getElementById('inputTelp').classList.add('error');
+            document.getElementById('errTelp').classList.add('show');
+            valid = false;
+        }
+        if (!alamat) {
+            document.getElementById('inputAlamat').classList.add('error');
+            document.getElementById('errAlamat').classList.add('show');
+            valid = false;
+        }
+        if (!selectedPayment) {
+            document.getElementById('errPayment').classList.add('show');
+            valid = false;
+        } else if ((selectedPayment === '__bank__' || selectedPayment === '__ewallet__')) {
+            // User selected bank/ewallet category but not the sub-option
+            document.getElementById('errSubPayment').style.display = 'block';
+            document.getElementById('errSubPayment').classList.add('show');
+            valid = false;
+        }
+        if (!valid) return;
+
+        var finalPayment = selectedSubPayment || selectedPayment;
+        checkout(nama, telp, alamat, finalPayment, catatan);
+    }
+
+    function checkout(nama, telp, alamat, payment, catatan) {
+        if (!cart.length) return;
+        const t = cart.reduce((s,i) => s+i.price*i.qty, 0);
+        let m = 'Halo, saya ingin memesan Bluder Kresna:\n\n';
+        cart.forEach(i => { m += `• ${i.name} x${i.qty} = ${fR(i.price*i.qty)}\n`; });
+        m += `\nTotal: ${fR(t)}`;
+        if (nama)    m += `\n\n*Data Pemesan:*\nNama     : ${nama}`;
+        if (telp)    m += `\nNo. Telp  : ${telp}`;
+        if (alamat)  m += `\nAlamat   : ${alamat}`;
+        if (payment) m += `\nPembayaran: ${payment}`;
+        if (catatan) m += `\nCatatan  : ${catatan}`;
+        m += '\n\nMohon konfirmasi pesanan saya. Terima kasih!';
+        window.open(`https://wa.me/6285104777800?text=${encodeURIComponent(m)}`, '_blank');
+    }
+    function fR(n){return'Rp'+n.toLocaleString('id-ID');}
+    function showToast(msg){const c=document.getElementById('toastContainer'),t=document.createElement('div');t.className='toast';t.innerHTML=`<i data-lucide="check-circle" class="w-4 h-4 shrink-0"></i><span>${msg}</span>`;c.appendChild(t);lucide.createIcons();setTimeout(()=>{t.classList.add('removing');setTimeout(()=>t.remove(),300);},2000);}
+    document.getElementById('cartBtn').addEventListener('click',openCart);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCart();closeInfoPage();}});
+
+    // ==================== OTHER ====================
+    const hb=document.getElementById('hamburgerBtn'),mm=document.getElementById('mobileMenu');
+    hb.addEventListener('click',()=>{hb.classList.toggle('active');mm.classList.toggle('hidden');});
+    document.querySelectorAll('.mobile-link').forEach(l=>l.addEventListener('click',()=>{hb.classList.remove('active');mm.classList.add('hidden');}));
+    const nb=document.getElementById('navbar');
+    window.addEventListener('scroll',()=>{nb.style.boxShadow=window.pageYOffset>100?'0 4px 20px rgba(0,0,0,.3)':'0 4px 6px rgba(0,0,0,.1)';});
+    const bt=document.getElementById('backToTop');
+    window.addEventListener('scroll',()=>{if(window.pageYOffset>600){bt.style.opacity='1';bt.style.pointerEvents='auto';}else{bt.style.opacity='0';bt.style.pointerEvents='none';}});
+    bt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+    const obs=new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');obs.unobserve(en.target);}}),{rootMargin:'0px 0px -80px 0px',threshold:0.1});
+    document.querySelectorAll('.animate-on-scroll').forEach(el=>obs.observe(el));
+    setTimeout(()=>{const n=document.getElementById('secureNotif');if(n&&n.style.display!=='none'){n.style.transition='all .5s ease';n.style.opacity='0';n.style.transform='translateY(-100%)';setTimeout(()=>n.style.display='none',500);}},5000);
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-80,behavior:'smooth'});}));
+    document.querySelectorAll('input,textarea,select').forEach(i=>i.addEventListener('input',function(){this.value=this.value.replace(/<script[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<[^>]+on\w+\s*=/gi,'').replace(/javascript:/gi,'');}));
+    if(!sessionStorage.getItem('csrf_token')){const a=new Uint8Array(32);crypto.getRandomValues(a);sessionStorage.setItem('csrf_token',Array.from(a,b=>b.toString(16).padStart(2,'0')).join(''));}
+    const gf=document.getElementById('gmapsFrame');
+    if(gf)gf.addEventListener('error',function(){this.parentElement.innerHTML=`<div class="map-fallback"><i data-lucide="map-pin" class="w-12 h-12 text-accent"></i><p class="font-heading text-lg font-bold text-textmain text-center px-4">Peta tidak dapat dimuat</p><a href="https://www.google.com/maps/search/?api=1&query=Bluder+Kresna+Pringgondani+Taman+Madiun" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-button hover:bg-button-hover text-white font-body font-semibold text-sm px-6 py-3 rounded-btn transition-all duration-300 shadow-lg"><i data-lucide="external-link" class="w-4 h-4"></i> Buka di Google Maps</a></div>`;lucide.createIcons();});
+    </script>
+</body>
+</html>
