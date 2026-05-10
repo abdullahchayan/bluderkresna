@@ -126,6 +126,38 @@
         .faq-item.active .faq-a{max-height:500px}
         .faq-item.active .faq-chevron{transform:rotate(180deg)}
         .faq-chevron{transition:transform .3s ease}
+        /* ===== ORDER FORM ===== */
+        .order-form-panel{display:none;flex-direction:column;gap:0}
+        .order-form-panel.active{display:flex}
+        .form-group{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+        .form-label{font-family:'Poppins',sans-serif;font-size:12px;font-weight:600;color:#555555;letter-spacing:0.02em}
+        .form-input{font-family:'Poppins',sans-serif;font-size:14px;color:#222222;border:1.5px solid #E8D3B3;border-radius:12px;padding:10px 14px;outline:none;transition:border-color .2s,box-shadow .2s;background:#FDFBF7}
+        .form-input:focus{border-color:#E67E22;box-shadow:0 0 0 3px rgba(230,126,34,.12)}
+        .form-input.error{border-color:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.1)}
+        .form-error{font-family:'Poppins',sans-serif;font-size:11px;color:#ef4444;display:none}
+        .form-error.show{display:block}
+        .payment-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+        .payment-opt{display:flex;align-items:center;gap:8px;border:1.5px solid #E8D3B3;border-radius:12px;padding:10px 12px;cursor:pointer;transition:all .2s;background:#FDFBF7;user-select:none}
+        .payment-opt:hover{border-color:#D4B896;background:#F5ECD9}
+        .payment-opt.selected{border-color:#E67E22;background:rgba(230,126,34,.08)}
+        .payment-opt input{accent-color:#E67E22;width:15px;height:15px;cursor:pointer;flex-shrink:0}
+        .payment-opt-label{font-family:'Poppins',sans-serif;font-size:12px;font-weight:500;color:#222;cursor:pointer;line-height:1.3}
+        .sub-payment-panel{display:none;margin-top:10px;border-radius:12px;border:1.5px solid #E8D3B3;background:#FDFBF7;overflow:hidden;animation:subFadeIn .2s ease}
+        .sub-payment-panel.show{display:block}
+        @keyframes subFadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+        .sub-payment-title{font-family:'Poppins',sans-serif;font-size:11px;font-weight:600;color:#888;letter-spacing:.03em;padding:10px 14px 6px;border-bottom:1px solid #E8D3B3}
+        .sub-opt{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;transition:background .15s;border-bottom:1px solid #F0E6D3}
+        .sub-opt:last-child{border-bottom:none}
+        .sub-opt:hover{background:#F5ECD9}
+        .sub-opt.active{background:rgba(230,126,34,.08)}
+        .sub-opt input{accent-color:#E67E22;width:14px;height:14px;flex-shrink:0;cursor:pointer}
+        .sub-opt-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+        .sub-opt-text{font-family:'Poppins',sans-serif;font-size:12px;font-weight:500;color:#222}
+        .sub-opt-desc{font-family:'Poppins',sans-serif;font-size:10px;color:#888;margin-top:1px}
+        .form-back-btn{display:flex;align-items:center;gap:6px;background:none;border:none;font-family:'Poppins',sans-serif;font-size:13px;color:#888888;cursor:pointer;padding:0;transition:color .2s;margin-bottom:16px}
+        .form-back-btn:hover{color:#222}
+        .form-section-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#222222;margin-bottom:16px}
+        .cart-items-panel{display:flex;flex-direction:column}
     </style>
 </head>
 <body class="bg-white">
@@ -167,19 +199,153 @@
     <!-- CART -->
     <div id="cartOverlay" class="cart-overlay" onclick="closeCart()"></div>
     <div id="cartDrawer" class="cart-drawer">
+        <!-- Header -->
         <div class="flex items-center justify-between p-4 sm:p-5 border-b border-gray-100">
-            <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center"><i data-lucide="shopping-cart" class="w-5 h-5 text-accent"></i></div><div><h3 class="font-heading text-lg font-bold text-textmain">Keranjang</h3><p id="cartItemCount" class="font-body text-text-muted text-xs">0 item</p></div></div>
+            <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center"><i data-lucide="shopping-cart" class="w-5 h-5 text-accent"></i></div><div><h3 id="cartDrawerTitle" class="font-heading text-lg font-bold text-textmain">Keranjang</h3><p id="cartItemCount" class="font-body text-text-muted text-xs">0 item</p></div></div>
             <button onclick="closeCart()" class="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center transition-colors" aria-label="Tutup"><i data-lucide="x" class="w-5 h-5 text-text-light"></i></button>
         </div>
-        <div id="cartItems" class="flex-1 overflow-y-auto p-4 sm:p-5">
+
+        <!-- Panel Keranjang -->
+        <div id="cartItemsPanel" class="cart-items-panel flex-1 overflow-y-auto p-4 sm:p-5">
             <div id="cartEmpty" class="flex flex-col items-center justify-center h-full text-center py-10"><div class="w-24 h-24 rounded-full bg-secondary/50 flex items-center justify-center mb-5"><i data-lucide="shopping-bag" class="w-10 h-10 text-text-muted/50"></i></div><h4 class="font-heading text-xl font-bold text-textmain mb-2">Keranjang Kosong</h4><p class="font-body text-text-muted text-sm mb-6 max-w-[250px]">Yuk pilih varian bluder favoritmu!</p><button onclick="closeCart()" class="bg-button hover:bg-button-hover text-white font-body font-semibold text-sm px-6 py-3 rounded-btn transition-all duration-300">Mulai Belanja</button></div>
             <div id="cartItemsList" class="space-y-3 hidden"></div>
         </div>
         <div id="cartFooter" class="border-t border-gray-100 p-4 sm:p-5 hidden">
             <div class="flex items-center justify-between mb-2"><span class="font-body text-text-light text-sm">Subtotal</span><span id="cartSubtotal" class="font-body text-textmain font-semibold text-sm">Rp0</span></div>
             <div class="flex items-center justify-between mb-4"><span class="font-heading text-textmain font-bold text-lg">Total</span><span id="cartTotal" class="font-heading text-accent font-bold text-xl">Rp0</span></div>
-            <button onclick="checkout()" class="w-full bg-button hover:bg-button-hover text-white font-body font-semibold text-base py-4 rounded-btn transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-2"><i data-lucide="message-circle" class="w-5 h-5"></i> Pesan via WhatsApp</button>
+            <button onclick="showOrderForm()" class="w-full bg-button hover:bg-button-hover text-white font-body font-semibold text-base py-4 rounded-btn transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-2"><i data-lucide="clipboard-list" class="w-5 h-5"></i> Lanjut Pesan</button>
             <button onclick="clearCart()" class="w-full mt-2 text-text-muted hover:text-red-500 font-body text-sm py-2 transition-colors flex items-center justify-center gap-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Kosongkan Keranjang</button>
+        </div>
+
+        <!-- Panel Form Data Diri -->
+        <div id="orderFormPanel" class="order-form-panel flex-1 overflow-y-auto p-4 sm:p-5">
+            <button class="form-back-btn" onclick="hideOrderForm()">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke Keranjang
+            </button>
+            <p class="form-section-title">Data Pengiriman</p>
+
+            <!-- Ringkasan pesanan -->
+            <div id="formOrderSummary" class="bg-secondary-light/60 rounded-2xl p-4 mb-5 border border-secondary/40"></div>
+
+            <!-- Nama -->
+            <div class="form-group">
+                <label class="form-label" for="inputNama">Nama Lengkap <span style="color:#ef4444">*</span></label>
+                <input id="inputNama" class="form-input" type="text" placeholder="Contoh: Budi Santoso" autocomplete="name" oninput="clearFieldError('inputNama','errNama')">
+                <span id="errNama" class="form-error">Nama tidak boleh kosong.</span>
+            </div>
+
+            <!-- Nomor Telepon -->
+            <div class="form-group">
+                <label class="form-label" for="inputTelp">Nomor Telepon / WhatsApp <span style="color:#ef4444">*</span></label>
+                <input id="inputTelp" class="form-input" type="tel" placeholder="Contoh: 08123456789" autocomplete="tel" oninput="clearFieldError('inputTelp','errTelp')">
+                <span id="errTelp" class="form-error">Masukkan nomor telepon yang valid.</span>
+            </div>
+
+            <!-- Alamat -->
+            <div class="form-group">
+                <label class="form-label" for="inputAlamat">Alamat Pengiriman <span style="color:#ef4444">*</span></label>
+                <textarea id="inputAlamat" class="form-input" rows="3" placeholder="Jalan, nomor rumah, kelurahan, kota..." autocomplete="street-address" oninput="clearFieldError('inputAlamat','errAlamat')" style="resize:none;"></textarea>
+                <span id="errAlamat" class="form-error">Alamat tidak boleh kosong.</span>
+            </div>
+
+            <!-- Metode Pembayaran -->
+            <div class="form-group">
+                <label class="form-label">Metode Pembayaran <span style="color:#ef4444">*</span></label>
+                <div class="payment-options" id="paymentOptions">
+                    <label class="payment-opt" id="optBank" onclick="selectMainPayment(this,'bank')">
+                        <input type="radio" name="payment" value="bank">
+                        <div>
+                            <div class="payment-opt-label">🏦 Transfer Bank</div>
+                            <div style="font-family:'Poppins',sans-serif;font-size:10px;color:#888;margin-top:2px">BCA / BRI / Mandiri</div>
+                        </div>
+                    </label>
+                    <label class="payment-opt" id="optQris" onclick="selectMainPayment(this,'qris')">
+                        <input type="radio" name="payment" value="qris">
+                        <div>
+                            <div class="payment-opt-label">📱 QRIS</div>
+                            <div style="font-family:'Poppins',sans-serif;font-size:10px;color:#888;margin-top:2px">Semua aplikasi</div>
+                        </div>
+                    </label>
+                    <label class="payment-opt" id="optEwallet" onclick="selectMainPayment(this,'ewallet')">
+                        <input type="radio" name="payment" value="ewallet">
+                        <div>
+                            <div class="payment-opt-label">💚 E-Wallet</div>
+                            <div style="font-family:'Poppins',sans-serif;font-size:10px;color:#888;margin-top:2px">GoPay / OVO / DANA</div>
+                        </div>
+                    </label>
+                    <label class="payment-opt" id="optCod" onclick="selectMainPayment(this,'cod')">
+                        <input type="radio" name="payment" value="cod">
+                        <div>
+                            <div class="payment-opt-label">💵 COD / Cash</div>
+                            <div style="font-family:'Poppins',sans-serif;font-size:10px;color:#888;margin-top:2px">Bayar di tempat</div>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Sub-panel Transfer Bank -->
+                <div class="sub-payment-panel" id="subBank">
+                    <div class="sub-payment-title">Pilih Bank Tujuan</div>
+                    <div class="sub-opt" onclick="selectSubPayment(this,'Transfer Bank BCA')">
+                        <input type="radio" name="subpayment" value="Transfer Bank BCA">
+                        <div class="sub-opt-icon" style="background:#005DAA22">🔵</div>
+                        <div><div class="sub-opt-text">BCA (Bank Central Asia)</div><div class="sub-opt-desc">No. Rek: 1234567890 a.n Bluder Kresna</div></div>
+                    </div>
+                    <div class="sub-opt" onclick="selectSubPayment(this,'Transfer Bank BRI')">
+                        <input type="radio" name="subpayment" value="Transfer Bank BRI">
+                        <div class="sub-opt-icon" style="background:#00529B22">🔷</div>
+                        <div><div class="sub-opt-text">BRI (Bank Rakyat Indonesia)</div><div class="sub-opt-desc">No. Rek: 0987654321 a.n Bluder Kresna</div></div>
+                    </div>
+                    <div class="sub-opt" onclick="selectSubPayment(this,'Transfer Bank Mandiri')">
+                        <input type="radio" name="subpayment" value="Transfer Bank Mandiri">
+                        <div class="sub-opt-icon" style="background:#00529B22">🟡</div>
+                        <div><div class="sub-opt-text">Mandiri</div><div class="sub-opt-desc">No. Rek: 1122334455 a.n Bluder Kresna</div></div>
+                    </div>
+                    <div class="sub-opt" onclick="selectSubPayment(this,'Transfer Bank BSI')">
+                        <input type="radio" name="subpayment" value="Transfer Bank BSI">
+                        <div class="sub-opt-icon" style="background:#1B5E2022">🟢</div>
+                        <div><div class="sub-opt-text">BSI (Bank Syariah Indonesia)</div><div class="sub-opt-desc">No. Rek: 5566778899 a.n Bluder Kresna</div></div>
+                    </div>
+                </div>
+
+                <!-- Sub-panel E-Wallet -->
+                <div class="sub-payment-panel" id="subEwallet">
+                    <div class="sub-payment-title">Pilih E-Wallet</div>
+                    <div class="sub-opt" onclick="selectSubPayment(this,'GoPay')">
+                        <input type="radio" name="subpayment" value="GoPay">
+                        <div class="sub-opt-icon" style="background:#00AED622">🟢</div>
+                        <div><div class="sub-opt-text">GoPay</div><div class="sub-opt-desc">No: 0851-0477-7800</div></div>
+                    </div>
+                    <div class="sub-opt" onclick="selectSubPayment(this,'OVO')">
+                        <input type="radio" name="subpayment" value="OVO">
+                        <div class="sub-opt-icon" style="background:#4C3F9122">🟣</div>
+                        <div><div class="sub-opt-text">OVO</div><div class="sub-opt-desc">No: 0851-0477-7800</div></div>
+                    </div>
+                    <div class="sub-opt" onclick="selectSubPayment(this,'DANA')">
+                        <input type="radio" name="subpayment" value="DANA">
+                        <div class="sub-opt-icon" style="background:#108EE922">🔵</div>
+                        <div><div class="sub-opt-text">DANA</div><div class="sub-opt-desc">No: 0851-0477-7800</div></div>
+                    </div>
+                    <div class="sub-opt" onclick="selectSubPayment(this,'ShopeePay')">
+                        <input type="radio" name="subpayment" value="ShopeePay">
+                        <div class="sub-opt-icon" style="background:#EE4D2D22">🔴</div>
+                        <div><div class="sub-opt-text">ShopeePay</div><div class="sub-opt-desc">No: 0851-0477-7800</div></div>
+                    </div>
+                </div>
+
+                <span id="errPayment" class="form-error">Pilih metode pembayaran.</span>
+                <span id="errSubPayment" class="form-error">Pilih bank atau e-wallet tujuan.</span>
+            </div>
+
+            <!-- Catatan -->
+            <div class="form-group">
+                <label class="form-label" for="inputCatatan">Catatan Tambahan <span style="font-weight:400;color:#aaa">(opsional)</span></label>
+                <textarea id="inputCatatan" class="form-input" rows="2" placeholder="Contoh: tolong dibungkus rapi, ada tambahan dus, dll." style="resize:none;"></textarea>
+            </div>
+        </div>
+
+        <!-- Tombol Submit Form -->
+        <div id="orderFormFooter" class="border-t border-gray-100 p-4 sm:p-5 hidden">
+            <button onclick="submitOrderForm()" class="w-full bg-button hover:bg-button-hover text-white font-body font-semibold text-base py-4 rounded-btn transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-2"><i data-lucide="message-circle" class="w-5 h-5"></i> Pesan via WhatsApp</button>
         </div>
     </div>
 
@@ -310,8 +476,102 @@
     function updateCartUI(){const c=document.getElementById('cartCount'),t=cart.reduce((s,i)=>s+i.qty,0);if(t>0){c.textContent=t;c.classList.remove('hidden');}else c.classList.add('hidden');document.getElementById('cartItemCount').textContent=`${t} item`;const s=cart.reduce((a,i)=>a+i.price*i.qty,0);document.getElementById('cartSubtotal').textContent=fR(s);document.getElementById('cartTotal').textContent=fR(s);const e=document.getElementById('cartEmpty'),l=document.getElementById('cartItemsList'),f=document.getElementById('cartFooter');if(cart.length>0){e.classList.add('hidden');l.classList.remove('hidden');f.classList.remove('hidden');}else{e.classList.remove('hidden');l.classList.add('hidden');f.classList.add('hidden');}}
     function renderCartItems(){const e=document.getElementById('cartItemsList');e.innerHTML='';cart.forEach((i,idx)=>{const d=document.createElement('div');d.className='cart-item-enter flex gap-3 sm:gap-4 p-3 rounded-2xl bg-gray-50 hover:bg-secondary-light/50 transition-colors';d.style.animationDelay=`${idx*.05}s`;d.innerHTML=`<img src="${i.img}" alt="${i.name}" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover shrink-0 shadow-sm"><div class="flex-1 min-w-0"><div class="flex items-start justify-between gap-2"><h4 class="font-heading font-bold text-textmain text-sm sm:text-base truncate">${i.name}</h4><button onclick="removeFromCart('${i.name}')" class="shrink-0 w-7 h-7 rounded-full hover:bg-red-50 flex items-center justify-center transition-colors group" aria-label="Hapus"><i data-lucide="x" class="w-3.5 h-3.5 text-text-muted group-hover:text-red-500"></i></button></div><p class="font-body text-accent font-semibold text-sm mt-0.5">${fR(i.price)}</p><div class="flex items-center justify-between mt-2"><div class="flex items-center gap-1.5"><button onclick="changeQty('${i.name}',-1)" class="qty-btn bg-gray-200 hover:bg-gray-300 text-textmain">−</button><span class="font-body font-semibold text-textmain text-sm w-7 text-center">${i.qty}</span><button onclick="changeQty('${i.name}',1)" class="qty-btn bg-button hover:bg-button-hover text-white">+</button></div><span class="font-heading font-bold text-textmain text-sm">${fR(i.price*i.qty)}</span></div></div>`;e.appendChild(d)});lucide.createIcons();}
     function openCart(){document.getElementById('cartOverlay').classList.add('open');document.getElementById('cartDrawer').classList.add('open');document.body.style.overflow='hidden';renderCartItems();}
-    function closeCart(){document.getElementById('cartOverlay').classList.remove('open');document.getElementById('cartDrawer').classList.remove('open');document.body.style.overflow='';}
-    function checkout(){if(!cart.length)return;const t=cart.reduce((s,i)=>s+i.price*i.qty,0);let m='Halo, saya ingin memesan Bluder Kresna:\n\n';cart.forEach(i=>{m+=`• ${i.name} x${i.qty} = ${fR(i.price*i.qty)}\n`;});m+=`\nTotal: ${fR(t)}\n\nMohon konfirmasi pesanan saya. Terima kasih!`;window.open(`https://wa.me/6285104777800?text=${encodeURIComponent(m)}`,'_blank');}
+    function closeCart(){document.getElementById('cartOverlay').classList.remove('open');document.getElementById('cartDrawer').classList.remove('open');document.body.style.overflow='';hideOrderForm();}
+
+    // ==================== ORDER FORM ====================
+    var selectedPayment = '';
+    var selectedSubPayment = '';
+
+    function selectMainPayment(label, type) {
+        document.querySelectorAll('.payment-opt').forEach(el => el.classList.remove('selected'));
+        label.classList.add('selected');
+        document.getElementById('subBank').classList.remove('show');
+        document.getElementById('subEwallet').classList.remove('show');
+        document.querySelectorAll('.sub-opt').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('input[name="subpayment"]').forEach(el => el.checked = false);
+        selectedSubPayment = '';
+        document.getElementById('errSubPayment').classList.remove('show');
+        document.getElementById('errPayment').classList.remove('show');
+        if (type === 'bank') { selectedPayment = '__bank__'; document.getElementById('subBank').classList.add('show'); }
+        else if (type === 'ewallet') { selectedPayment = '__ewallet__'; document.getElementById('subEwallet').classList.add('show'); }
+        else if (type === 'qris') { selectedPayment = 'QRIS'; }
+        else if (type === 'cod') { selectedPayment = 'Bayar di Tempat (COD)'; }
+    }
+
+    function selectSubPayment(el, value) {
+        selectedSubPayment = value;
+        selectedPayment = value;
+        document.querySelectorAll('.sub-opt').forEach(e => e.classList.remove('active'));
+        el.classList.add('active');
+        el.querySelector('input[type="radio"]').checked = true;
+        document.getElementById('errSubPayment').classList.remove('show');
+    }
+
+    function showOrderForm() {
+        if (!cart.length) return;
+        const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+        let html = '<div style="font-family:\'Playfair Display\',serif;font-size:13px;font-weight:700;color:#6B3F1D;margin-bottom:8px">Ringkasan Pesanan</div>';
+        cart.forEach(i => { html += `<div style="display:flex;justify-content:space-between;font-family:'Poppins',sans-serif;font-size:12px;color:#555;margin-bottom:4px"><span>• ${i.name} x${i.qty}</span><span style="font-weight:600;color:#E67E22">${fR(i.price*i.qty)}</span></div>`; });
+        html += `<div style="display:flex;justify-content:space-between;font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:#222;border-top:1px solid #E8D3B3;margin-top:8px;padding-top:8px"><span>Total</span><span style="color:#E67E22">${fR(total)}</span></div>`;
+        document.getElementById('formOrderSummary').innerHTML = html;
+        document.getElementById('cartItemsPanel').style.display = 'none';
+        document.getElementById('cartFooter').classList.add('hidden');
+        document.getElementById('orderFormPanel').classList.add('active');
+        document.getElementById('orderFormFooter').classList.remove('hidden');
+        document.getElementById('cartDrawerTitle').textContent = 'Data Pengiriman';
+        document.getElementById('cartItemCount').textContent = 'Isi data diri Anda';
+        lucide.createIcons();
+    }
+
+    function hideOrderForm() {
+        document.getElementById('orderFormPanel').classList.remove('active');
+        document.getElementById('orderFormFooter').classList.add('hidden');
+        document.getElementById('cartItemsPanel').style.display = '';
+        document.getElementById('cartDrawerTitle').textContent = 'Keranjang';
+        const t = cart.reduce((s,i) => s+i.qty, 0);
+        document.getElementById('cartItemCount').textContent = t + ' item';
+        if (cart.length > 0) document.getElementById('cartFooter').classList.remove('hidden');
+        selectedPayment = ''; selectedSubPayment = '';
+        document.querySelectorAll('.payment-opt').forEach(el => el.classList.remove('selected'));
+        document.getElementById('subBank').classList.remove('show');
+        document.getElementById('subEwallet').classList.remove('show');
+        document.querySelectorAll('.sub-opt').forEach(el => el.classList.remove('active'));
+    }
+
+    function clearFieldError(inputId, errId) {
+        document.getElementById(inputId).classList.remove('error');
+        document.getElementById(errId).classList.remove('show');
+    }
+
+    function submitOrderForm() {
+        var nama = document.getElementById('inputNama').value.trim();
+        var telp = document.getElementById('inputTelp').value.trim();
+        var alamat = document.getElementById('inputAlamat').value.trim();
+        var catatan = document.getElementById('inputCatatan').value.trim();
+        var valid = true;
+        if (!nama) { document.getElementById('inputNama').classList.add('error'); document.getElementById('errNama').classList.add('show'); valid = false; }
+        if (!telp || !/^[0-9+\-\s]{8,15}$/.test(telp)) { document.getElementById('inputTelp').classList.add('error'); document.getElementById('errTelp').classList.add('show'); valid = false; }
+        if (!alamat) { document.getElementById('inputAlamat').classList.add('error'); document.getElementById('errAlamat').classList.add('show'); valid = false; }
+        if (!selectedPayment) { document.getElementById('errPayment').classList.add('show'); valid = false; }
+        else if (selectedPayment === '__bank__' || selectedPayment === '__ewallet__') { document.getElementById('errSubPayment').classList.add('show'); valid = false; }
+        if (!valid) return;
+        checkout(nama, telp, alamat, selectedSubPayment || selectedPayment, catatan);
+    }
+
+    function checkout(nama, telp, alamat, payment, catatan) {
+        if (!cart.length) return;
+        const t = cart.reduce((s,i) => s+i.price*i.qty, 0);
+        let m = 'Halo, saya ingin memesan Bluder Kresna:\n\n';
+        cart.forEach(i => { m += `• ${i.name} x${i.qty} = ${fR(i.price*i.qty)}\n`; });
+        m += `\nTotal: ${fR(t)}`;
+        if (nama)    m += `\n\n*Data Pemesan:*\nNama      : ${nama}`;
+        if (telp)    m += `\nNo. Telp  : ${telp}`;
+        if (alamat)  m += `\nAlamat    : ${alamat}`;
+        if (payment) m += `\nPembayaran: ${payment}`;
+        if (catatan) m += `\nCatatan   : ${catatan}`;
+        m += '\n\nMohon konfirmasi pesanan saya. Terima kasih!';
+        window.open(`https://wa.me/6285104777800?text=${encodeURIComponent(m)}`, '_blank');
+    }
     function fR(n){return'Rp'+n.toLocaleString('id-ID');}
     function showToast(msg){const c=document.getElementById('toastContainer'),t=document.createElement('div');t.className='toast';t.innerHTML=`<i data-lucide="check-circle" class="w-4 h-4 shrink-0"></i><span>${msg}</span>`;c.appendChild(t);lucide.createIcons();setTimeout(()=>{t.classList.add('removing');setTimeout(()=>t.remove(),300);},2000);}
     document.getElementById('cartBtn').addEventListener('click',openCart);
